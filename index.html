@@ -106,6 +106,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     body {
@@ -1114,7 +1115,7 @@
     .btn-top {
       position: fixed;
       bottom: 24px;
-      left: 24px;
+      right: 24px;
       background: var(--bg-card);
       border: 1px solid var(--border-medium);
       color: var(--text-secondary);
@@ -1126,6 +1127,14 @@
       font-size: 1.05rem;
       cursor: pointer;
       z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-top.visible {
+      opacity: 0.92;
+      pointer-events: auto;
     }
 
     .btn-top:hover {
@@ -1906,134 +1915,417 @@
     }
 
   
+    
     /* ==========================================================================
-       MULTI-SUBJECT SWITCHER BAR (SAAS BOXY AESTHETICS)
+       FIRST-PAGE SUBJECT LANDING HUB + TAFL VISUAL PAPER CROPS + LIGHTBOX (SAAS BOXY)
        ========================================================================== */
-    .subject-switcher-container {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-medium);
-      padding: 14px 18px;
-      margin-bottom: 20px;
-      border-radius: 0 !important;
-    }
-
-    .subject-switcher-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .subject-switcher-tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-primary);
-      background: rgba(56, 189, 248, 0.1);
-      padding: 4px 8px;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-
-    .subject-switcher-meta {
-      font-size: 0.78rem;
-      color: var(--text-tertiary);
-    }
-
-    .subject-switcher-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    @media (max-width: 860px) {
-      .subject-switcher-grid {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-    }
-
-    .subject-btn {
+    .btn-back-subjects {
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      padding: 12px 14px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      transition: all 0.18s ease;
+      border: 1px solid var(--border-medium);
       color: var(--text-primary);
-      border-radius: 0 !important;
-      position: relative;
-    }
-
-    .subject-btn:hover {
-      border-color: var(--border-medium);
-      background: var(--bg-hover);
-    }
-
-    .subject-btn.active {
-      background: var(--bg-surface);
-      border-color: var(--accent-primary);
-      box-shadow: inset 3px 0 0 var(--accent-primary);
-    }
-
-    .subject-btn.active#subjBtn_cyber {
-      border-color: #38bdf8;
-      box-shadow: inset 3px 0 0 #38bdf8;
-    }
-
-    .subject-btn.active#subjBtn_os {
-      border-color: #a855f7;
-      box-shadow: inset 3px 0 0 #a855f7;
-    }
-
-    .subject-btn.active#subjBtn_java {
-      border-color: #f59e0b;
-      box-shadow: inset 3px 0 0 #f59e0b;
-    }
-
-    .subj-icon {
-      font-size: 1.5rem;
-      line-height: 1;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Fira Code', monospace;
+      transition: all 0.18s ease;
+      white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .subj-details {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
+    .btn-back-subjects:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--bg-surface);
     }
 
-    .subj-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      white-space: nowrap;
+    .landing-section {
+      display: none;
+      padding: 8px 0 36px 0;
+      width: 100%;
+      max-width: 100%;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .subj-code {
+    .landing-section.active {
+      display: block;
+    }
+
+    .landing-hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border-medium);
+      border-top: 3px solid var(--primary);
+      padding: 26px 26px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .landing-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .landing-tag {
+      display: inline-block;
       font-size: 0.72rem;
-      color: var(--text-tertiary);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #000;
+      background: var(--primary);
+      padding: 4px 10px;
+      margin-bottom: 12px;
       font-family: 'Fira Code', monospace;
     }
 
-    .subj-status {
-      font-size: 0.68rem;
-      font-weight: 600;
-      margin-top: 2px;
-      display: inline-block;
+    .landing-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
     }
 
-    .subj-status.green { color: #10b981; }
-    .subj-status.cyan { color: #38bdf8; }
-    .subj-status.gold { color: #f59e0b; }
+    .landing-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      max-width: 780px;
+      line-height: 1.65;
+    }
+
+    .landing-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .landing-stat-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      font-size: 0.74rem;
+      font-family: 'Fira Code', monospace;
+      color: var(--text-secondary);
+    }
+
+    .landing-stat-chip strong {
+      color: var(--text-primary);
+    }
+
+    .landing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .hub-subj-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-medium);
+      border-left: 4px solid var(--primary);
+      padding: 20px 22px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: all 0.2s ease;
+      position: relative;
+      color: var(--text-primary);
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      white-space: normal;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      font-family: inherit;
+    }
+
+    .hub-subj-card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .hub-subj-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hub-subj-icon {
+      width: 46px;
+      height: 46px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .hub-subj-code {
+      font-size: 0.7rem;
+      font-weight: 700;
+      font-family: 'Fira Code', monospace;
+      color: var(--text-tertiary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 8px;
+      text-transform: uppercase;
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+
+    .hub-subj-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 5px;
+    }
+
+    .hub-subj-summary {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .hub-subj-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .hub-mini-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-family: 'Fira Code', monospace;
+      padding: 3px 7px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      max-width: 100%;
+    }
+
+    .hub-subj-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-family: 'Fira Code', monospace;
+    }
+
+    .hub-cta-arrow {
+      padding: 4px 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      color: var(--text-primary);
+      transition: all 0.18s ease;
+    }
+
+    .hub-subj-card:hover .hub-cta-arrow {
+      background: var(--primary);
+      color: #000;
+      border-color: var(--primary);
+    }
+
+    .workspace-section {
+      display: none;
+    }
+
+    .workspace-section.active {
+      display: block;
+    }
+
+    /* Visual Question Image Box (TAFL Original Paper Crops) */
+    .q-crop-frame {
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border-medium);
+      padding: 8px;
+      overflow: hidden;
+      cursor: zoom-in;
+      position: relative;
+      transition: border-color 0.2s ease;
+    }
+
+    .q-crop-frame:hover {
+      border-color: var(--primary);
+    }
+
+    .q-crop-frame img {
+      display: block;
+      width: 100%;
+      max-width: 820px;
+      height: auto;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .q-crop-hint {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 0.68rem;
+      font-family: 'Fira Code', monospace;
+      color: #64748b;
+      padding: 4px 6px 0 6px;
+      border-top: 1px dashed #e2e8f0;
+    }
+
+    /* Image Zoom Lightbox Modal */
+    .img-lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .img-lightbox-overlay.active {
+      display: flex;
+    }
+
+    .img-lightbox-bar {
+      width: 100%;
+      max-width: 1080px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      color: #fff;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      gap: 10px;
+    }
+
+    .img-lightbox-close {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-family: 'Fira Code', monospace;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+
+    .img-lightbox-box {
+      background: #fff;
+      border: 2px solid #06b6d4;
+      padding: 12px;
+      max-width: 1080px;
+      max-height: 82vh;
+      overflow: auto;
+      width: 100%;
+    }
+
+    .img-lightbox-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @media (max-width: 820px) {
+      .landing-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+      .landing-hero {
+        padding: 18px 16px;
+      }
+      .landing-title {
+        font-size: 1.32rem;
+      }
+      .hub-subj-card {
+        padding: 16px 16px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-brand-row,
+      .brand-wrap,
+      .brand-info {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .brand-info h1 {
+        white-space: normal;
+        flex-wrap: wrap;
+        font-size: 0.94rem;
+        line-height: 1.25;
+      }
+      .header-actions {
+        gap: 6px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+      .mastery-pill {
+        padding: 4px 8px;
+        gap: 6px;
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+      .mastery-label {
+        font-size: 0.64rem;
+      }
+      .mastery-count {
+        font-size: 0.72rem;
+        white-space: nowrap;
+      }
+      .header-dl-shortcut {
+        padding: 5px 8px;
+        font-size: 0.66rem;
+        white-space: nowrap;
+      }
+      .btn-back-subjects {
+        padding: 5px 7px;
+        font-size: 0.66rem;
+      }
+      .q-crop-frame {
+        padding: 4px;
+      }
+      .btn-top {
+        bottom: 14px;
+        right: 14px;
+        width: 34px;
+        height: 34px;
+        font-size: 0.95rem;
+      }
+    }
 
     .q-pending-box {
       padding: 14px 16px;
@@ -2064,7 +2356,7 @@
   <header class="header">
     <div class="header-inner">
       <div class="header-brand-row">
-        <div class="brand-wrap">
+        <div class="brand-wrap" onclick="goHome(true)" style="cursor:pointer;" title="Go to Subject Hub">
           <div class="brand-icon" id="headerBrandIcon">🛡️</div>
           <div class="brand-info">
             <h1>
@@ -2082,7 +2374,10 @@
       </div>
 
       <div class="header-actions">
-        <div class="mastery-pill">
+        <button class="btn-back-subjects" id="backSubjectsBtn" onclick="goHome(true)" title="Return to Subject Selector">
+          <span>←</span><span class="desktop-text">All Subjects</span><span class="mobile-text">Subjects</span>
+        </button>
+        <div class="mastery-pill" id="headerMasteryPill">
           <span class="mastery-label">Learnt:</span>
           <span class="mastery-count" id="masteryDisplay">0 / 66</span>
           <div class="mastery-bar-outer">
@@ -2090,7 +2385,7 @@
           </div>
         </div>
 
-        <a href="#downloadsSection" class="header-dl-shortcut" title="Jump to PDF Downloads">
+        <a href="javascript:void(0)" class="header-dl-shortcut" id="headerDlShortcut" onclick="scrollToDownloads(event)" title="Jump to PDF Downloads">
           <span>📥 <span class="desktop-text">Downloads Hub</span><span class="mobile-text">PDF Hub</span></span>
         </a>
 
@@ -2105,217 +2400,239 @@
   <!-- Main Content Container -->
   <main class="main-wrap">
 
-    <!-- Subject Selection Switcher (Multi-Subject Hub) -->
-    <div class="subject-switcher-container">
-      <div class="subject-switcher-top">
-        <span class="subject-switcher-tag">SELECT ACADEMIC SUBJECT</span>
-        <span class="subject-switcher-meta">AKTU 3rd & 4th Semester • Verified Exam Syllabus & PYQ Bank</span>
+    <!-- ==================== FIRST PAGE: DEDICATED SUBJECT SELECTOR ==================== -->
+    <section class="landing-section active" id="landingView">
+      <div class="landing-hero">
+        <div class="landing-tag">MYTH Academic Portal • AKTU B.Tech CSE</div>
+        <h2 class="landing-title">Select Your Subject Workspace</h2>
+        <p class="landing-desc">
+          Pick a course below to open its unit-wise syllabus, analyzed Previous Year Questions (PYQs), diagrams, and downloadable PDFs. Use <strong>All Subjects</strong> anytime to return here.
+        </p>
+        <div class="landing-stats-row">
+          <div class="landing-stat-chip"><strong>4</strong> Complete Subjects</div>
+          <div class="landing-stat-chip"><strong>385+</strong> PYQs Indexed Unit-Wise</div>
+          <div class="landing-stat-chip"><strong>8 Years</strong> TAFL Original Paper Crops</div>
+          <div class="landing-stat-chip"><strong>10+</strong> Printable PDF Vaults</div>
+        </div>
       </div>
-      <div class="subject-switcher-grid">
-        <button class="subject-btn active" id="subjBtn_cyber" data-subj="cyber" onclick="switchSubject('cyber')">
-          <div class="subj-icon">🛡️</div>
-          <div class="subj-details">
-            <div class="subj-title">Cyber Security</div>
-            <div class="subj-code">BCC301 / BCC401 • 40h</div>
-            <div class="subj-status green">✓ Solved Model Answers & Notes</div>
+
+      <div class="landing-grid">
+        <!-- 1. TAFL / Automata (NEW Featured Card) -->
+        <button class="hub-subj-card" style="border-left-color:#06b6d4;" onclick="selectSubject('tafl', true)">
+          <div>
+            <div class="hub-subj-top">
+              <div class="hub-subj-icon" style="color:#06b6d4;">⚙️</div>
+              <span class="hub-subj-code">BCS402 / KCS402 / RCS403</span>
+            </div>
+            <div style="margin-top:12px;">
+              <div class="hub-subj-name">Theory of Automata &amp; Formal Languages (TAFL)</div>
+              <div class="hub-subj-summary">
+                Strictly analyzed against the 50-hour PSIT syllabus across 8 university papers (2016–2026) with direct cropped question images &amp; state diagrams.
+              </div>
+              <div class="hub-subj-tags">
+                <span class="hub-mini-tag">50 Hours</span>
+                <span class="hub-mini-tag">187 Cropped Qs</span>
+                <span class="hub-mini-tag">8 Original Papers Merged PDF</span>
+              </div>
+            </div>
+          </div>
+          <div class="hub-subj-footer" style="color:#06b6d4;">
+            <span>🆕 Visual Crops + Clubbed PYQ PDF</span>
+            <span class="hub-cta-arrow">Open Subject →</span>
           </div>
         </button>
-        <button class="subject-btn" id="subjBtn_os" data-subj="os" onclick="switchSubject('os')">
-          <div class="subj-icon">💻</div>
-          <div class="subj-details">
-            <div class="subj-title">Operating Systems</div>
-            <div class="subj-code">BCS401 / KCS-401 • 50h</div>
-            <div class="subj-status cyan">⚡ 4-Year PYQ Bank (79 Questions)</div>
+
+        <!-- 2. Cyber Security -->
+        <button class="hub-subj-card" style="border-left-color:#38bdf8;" onclick="selectSubject('cyber', true)">
+          <div>
+            <div class="hub-subj-top">
+              <div class="hub-subj-icon" style="color:#38bdf8;">🛡️</div>
+              <span class="hub-subj-code">BCC301 / BCC401</span>
+            </div>
+            <div style="margin-top:12px;">
+              <div class="hub-subj-name">Cyber Security</div>
+              <div class="hub-subj-summary">
+                Full 5-Unit AKTU study portal featuring exam model solutions in Easy English &amp; Hinglish, strategies, and unit-wise printable answer PDFs.
+              </div>
+              <div class="hub-subj-tags">
+                <span class="hub-mini-tag">40 Hours</span>
+                <span class="hub-mini-tag">66 Solved Qs</span>
+                <span class="hub-mini-tag">6 Printable PDFs</span>
+              </div>
+            </div>
+          </div>
+          <div class="hub-subj-footer" style="color:#10b981;">
+            <span>✓ Full Solutions + 6 PDFs Ready</span>
+            <span class="hub-cta-arrow">Open Subject →</span>
           </div>
         </button>
-        <button class="subject-btn" id="subjBtn_java" data-subj="java" onclick="switchSubject('java')">
-          <div class="subj-icon">☕</div>
-          <div class="subj-details">
-            <div class="subj-title">Java & OOP with UML</div>
-            <div class="subj-code">BCS403 • 50h</div>
-            <div class="subj-status gold">⚡ 3-Year PYQ Bank (53 Questions)</div>
+
+        <!-- 3. Operating Systems -->
+        <button class="hub-subj-card" style="border-left-color:#a855f7;" onclick="selectSubject('os', true)">
+          <div>
+            <div class="hub-subj-top">
+              <div class="hub-subj-icon" style="color:#a855f7;">💻</div>
+              <span class="hub-subj-code">BCS401 / KCS-401</span>
+            </div>
+            <div style="margin-top:12px;">
+              <div class="hub-subj-name">Operating Systems</div>
+              <div class="hub-subj-summary">
+                5-Unit syllabus (CPU Scheduling, Deadlocks, Synchronization, Virtual Memory, Disk &amp; RAID) mapped across 4 years of AKTU papers.
+              </div>
+              <div class="hub-subj-tags">
+                <span class="hub-mini-tag">50 Hours</span>
+                <span class="hub-mini-tag">79 PYQs</span>
+                <span class="hub-mini-tag">Question Bank PDF</span>
+              </div>
+            </div>
+          </div>
+          <div class="hub-subj-footer" style="color:#a855f7;">
+            <span>⚡ 4-Year PYQ Bank &amp; Syllabus</span>
+            <span class="hub-cta-arrow">Open Subject →</span>
           </div>
         </button>
-      </div>
-    </div>
 
-
-    <!-- Navigation Tabs (Syllabus + 5 Units + Out of Syllabus) -->
-    <div class="nav-tabs-bar">
-      <button class="nav-tab" onclick="switchView('syllabus', this)">
-        <span>📑 Official Syllabus</span>
-        <span class="tab-badge">40 Hrs</span>
-      </button>
-      <button class="nav-tab active" onclick="switchView('unit1', this)">
-        <span>Unit 1: Introduction</span>
-        <span class="tab-badge">16 Qs</span>
-      </button>
-      <button class="nav-tab" onclick="switchView('unit2', this)">
-        <span>Unit 2: Mobile Security</span>
-        <span class="tab-badge">9 Qs</span>
-      </button>
-      <button class="nav-tab" onclick="switchView('unit3', this)">
-        <span>Unit 3: Tools & Methods</span>
-        <span class="tab-badge">8 Qs</span>
-      </button>
-      <button class="nav-tab" onclick="switchView('unit4', this)">
-        <span>Unit 4: Computer Forensics</span>
-        <span class="tab-badge">13 Qs</span>
-      </button>
-      <button class="nav-tab" onclick="switchView('unit5', this)">
-        <span>Unit 5: Policies & Laws</span>
-        <span class="tab-badge">18 Qs</span>
-      </button>
-      <button class="nav-tab" onclick="switchView('bonus', this)">
-        <span>⚠️ Out of Syllabus</span>
-        <span class="tab-badge">2 Qs</span>
-      </button>
-    </div>
-
-    <!-- ==================== SYLLABUS SECTION ==================== -->
-    <section class="syllabus-section" id="syllabusView">
-      <div id="dynamicSyllabusContent">
-        <!-- Rendered dynamically by JavaScript based on currentSubject -->
+        <!-- 4. Java Programming -->
+        <button class="hub-subj-card" style="border-left-color:#f59e0b;" onclick="selectSubject('java', true)">
+          <div>
+            <div class="hub-subj-top">
+              <div class="hub-subj-icon" style="color:#f59e0b;">☕</div>
+              <span class="hub-subj-code">BCS403</span>
+            </div>
+            <div style="margin-top:12px;">
+              <div class="hub-subj-name">Java &amp; OOP with UML</div>
+              <div class="hub-subj-summary">
+                Unit-wise syllabus and 3 years of AKTU PYQs covering OOP pillars, Exceptions, Multithreading, Collections, Java 8–21, and Spring analysis.
+              </div>
+              <div class="hub-subj-tags">
+                <span class="hub-mini-tag">50 Hours</span>
+                <span class="hub-mini-tag">53 PYQs</span>
+                <span class="hub-mini-tag">Question Bank PDF</span>
+              </div>
+            </div>
+          </div>
+          <div class="hub-subj-footer" style="color:#f59e0b;">
+            <span>⚡ 3-Year PYQ Bank &amp; Syllabus</span>
+            <span class="hub-cta-arrow">Open Subject →</span>
+          </div>
+        </button>
       </div>
     </section>
 
-    <!-- ==================== QUESTIONS VIEW ==================== -->
-    <section class="questions-section" id="questionsView">
+    <!-- ==================== SUBJECT WORKSPACE VIEW ==================== -->
+    <div class="workspace-section" id="workspaceView">
 
-      <!-- PDF Download Hub -->
-      <div class="download-hub-section" id="downloadsSection">
-        <div class="section-header-compact">
-          <div class="section-title-wrap">
-            <span class="section-accent-dot"></span>
-            <h2 class="section-title-compact">Offline Study Materials & Printable PDFs</h2>
-          </div>
-          <span class="section-badge-compact">6 Verified PDFs • Print-Ready A4</span>
-        </div>
-
-        <div class="download-hub-grid">
-          <!-- Question Bank -->
-          <div class="dl-card" style="border-left: 3px solid var(--primary);">
-            <div class="dl-info">
-              <div class="dl-icon" style="background:var(--primary-soft); color:var(--primary);">📚</div>
-              <div class="dl-text">
-                <div class="dl-title">All Units 1–5 Question Bank</div>
-                <div class="dl-subtitle">66 PYQs strictly ordered by syllabus • 985 KB</div>
-              </div>
-            </div>
-            <a href="Cyber_Security_PYQ_Unitwise_Questions.pdf" download class="btn-download-pdf" onclick="handlePdfDownload(event, this)"><span>⬇️ Download</span></a>
-          </div>
-
-          <!-- Unit 1 -->
-          <div class="dl-card" style="border-left: 3px solid var(--gold);">
-            <div class="dl-info">
-              <div class="dl-icon" style="background:var(--gold-soft); color:var(--gold);">⚡</div>
-              <div class="dl-text">
-                <div class="dl-title">Unit 1 Solved Model Answers</div>
-                <div class="dl-subtitle">16 Qs • Easy English + Hinglish • 836 KB</div>
-              </div>
-            </div>
-            <a href="Cyber_Security_Unit1_Solved_Answers.pdf" download class="btn-download-pdf gold" onclick="handlePdfDownload(event, this)"><span>⬇️ Download</span></a>
-          </div>
-
-          <!-- Unit 2 -->
-          <div class="dl-card" style="border-left: 3px solid #38bdf8;">
-            <div class="dl-info">
-              <div class="dl-icon" style="background:rgba(56,189,248,0.1); color:#38bdf8;">📱</div>
-              <div class="dl-text">
-                <div class="dl-title">Unit 2 Solved Model Answers</div>
-                <div class="dl-subtitle">9 Qs • Mobile & Wireless Security • 735 KB</div>
-              </div>
-            </div>
-            <a href="Cyber_Security_Unit2_Solved_Answers.pdf" download class="btn-download-pdf" style="color:#38bdf8; border-color:#38bdf8;" onclick="handlePdfDownload(event, this)">
-              <span>⬇️ Download</span>
-            </a>
-          </div>
-
-          <!-- Unit 3 -->
-          <div class="dl-card" style="border-left: 3px solid #a855f7;">
-            <div class="dl-info">
-              <div class="dl-icon" style="background:rgba(168,85,247,0.1); color:#a855f7;">🛠️</div>
-              <div class="dl-text">
-                <div class="dl-title">Unit 3 Solved Model Answers</div>
-                <div class="dl-subtitle">8 Qs • Tools & Attacks • 862 KB</div>
-              </div>
-            </div>
-            <a href="Cyber_Security_Unit3_Solved_Answers.pdf" download class="btn-download-pdf" style="color:#a855f7; border-color:#a855f7;" onclick="handlePdfDownload(event, this)">
-              <span>⬇️ Download</span>
-            </a>
-          </div>
-
-          <!-- Unit 4 -->
-          <div class="dl-card" style="border-left: 3px solid #ec4899;">
-            <div class="dl-info">
-              <div class="dl-icon" style="background:rgba(236,72,153,0.1); color:#ec4899;">🔬</div>
-              <div class="dl-text">
-                <div class="dl-title">Unit 4 Solved Model Answers</div>
-                <div class="dl-subtitle">13 Qs • Forensics Life Cycle • 732 KB</div>
-              </div>
-            </div>
-            <a href="Cyber_Security_Unit4_Solved_Answers.pdf" download class="btn-download-pdf" style="color:#ec4899; border-color:#ec4899;" onclick="handlePdfDownload(event, this)">
-              <span>⬇️ Download</span>
-            </a>
-          </div>
-
-          <!-- Unit 5 -->
-          <div class="dl-card" style="border-left: 3px solid #10b981;">
-            <div class="dl-info">
-              <div class="dl-icon" style="background:rgba(16,185,129,0.1); color:#10b981;">⚖️</div>
-              <div class="dl-text">
-                <div class="dl-title">Unit 5 Solved Model Answers</div>
-                <div class="dl-subtitle">18 Qs • Policies, Laws & IPR • 992 KB</div>
-              </div>
-            </div>
-            <a href="Cyber_Security_Unit5_Solved_Answers.pdf" download class="btn-download-pdf" style="color:#10b981; border-color:#10b981;" onclick="handlePdfDownload(event, this)">
-              <span>⬇️ Download</span>
-            </a>
-          </div>
-        </div>
+      <!-- Navigation Tabs (Syllabus + 5 Units + Out of Syllabus) -->
+      <div class="nav-tabs-bar">
+        <button class="nav-tab" onclick="switchView('syllabus', this)">
+          <span>📑 Official Syllabus</span>
+          <span class="tab-badge">40 Hrs</span>
+        </button>
+        <button class="nav-tab active" onclick="switchView('unit1', this)">
+          <span>Unit 1: Introduction</span>
+          <span class="tab-badge">16 Qs</span>
+        </button>
+        <button class="nav-tab" onclick="switchView('unit2', this)">
+          <span>Unit 2: Mobile Security</span>
+          <span class="tab-badge">9 Qs</span>
+        </button>
+        <button class="nav-tab" onclick="switchView('unit3', this)">
+          <span>Unit 3: Tools &amp; Methods</span>
+          <span class="tab-badge">8 Qs</span>
+        </button>
+        <button class="nav-tab" onclick="switchView('unit4', this)">
+          <span>Unit 4: Computer Forensics</span>
+          <span class="tab-badge">13 Qs</span>
+        </button>
+        <button class="nav-tab" onclick="switchView('unit5', this)">
+          <span>Unit 5: Policies &amp; Laws</span>
+          <span class="tab-badge">18 Qs</span>
+        </button>
+        <button class="nav-tab" onclick="switchView('bonus', this)">
+          <span>⚠️ Out of Syllabus</span>
+          <span class="tab-badge">2 Qs</span>
+        </button>
       </div>
 
-      <!-- Controls Panel (Filter + Search) -->
-      <div class="controls-panel">
-        <div class="controls-top-row">
-          <div class="search-wrap">
-            <span class="search-icon">🔍</span>
-            <input type="text" class="search-input" id="searchBar" placeholder="Search keywords (e.g. Botnet, Ransomware, DPDP)..." oninput="filterQuestions()">
+      <!-- ==================== SYLLABUS SECTION ==================== -->
+      <section class="syllabus-section" id="syllabusView">
+        <div id="dynamicSyllabusContent">
+          <!-- Rendered dynamically by JavaScript based on currentSubject -->
+        </div>
+      </section>
+
+      <!-- ==================== QUESTIONS VIEW ==================== -->
+      <section class="questions-section" id="questionsView">
+
+        <!-- PDF Download Hub -->
+        <div class="download-hub-section" id="downloadsSection">
+          <div class="section-header-compact">
+            <div class="section-title-wrap">
+              <span class="section-accent-dot"></span>
+              <h2 class="section-title-compact">Offline Study Materials &amp; Printable PDFs</h2>
+            </div>
+            <span class="section-badge-compact" id="downloadsCountBadge">Verified PDFs • Print-Ready A4</span>
           </div>
 
-          <div class="quick-actions">
-            <button class="btn-action" onclick="toggleAllAnswers(true)">Expand All</button>
-            <button class="btn-action" onclick="toggleAllAnswers(false)">Collapse All</button>
-            <button class="btn-action" onclick="resetCurrentUnit()" style="color:var(--danger);"><span class="desktop-text">Reset Progress</span><span class="mobile-text">Reset</span></button>
+          <div class="download-hub-grid" id="downloadsHubGrid">
+            <!-- Rendered dynamically by JavaScript based on currentSubject -->
           </div>
         </div>
 
-        <div class="controls-bottom-row">
-          <div class="filter-pills">
-            <button class="filter-pill active" onclick="setFilter('all', this)">All Questions</button>
-            <button class="filter-pill" onclick="setFilter('2m', this)">2 Marks</button>
-            <button class="filter-pill" onclick="setFilter('7m', this)">7 Marks</button>
-            <button class="filter-pill" onclick="setFilter('learnt', this)">✅ Learnt</button>
-            <button class="filter-pill" onclick="setFilter('pending', this)">⏳ Pending</button>
+        <!-- Controls Panel (Filter + Search) -->
+        <div class="controls-panel">
+          <div class="controls-top-row">
+            <div class="search-wrap">
+              <span class="search-icon">🔍</span>
+              <input type="text" class="search-input" id="searchBar" placeholder="Search keywords, Paper ID, topics..." oninput="filterQuestions()">
+            </div>
+
+            <div class="quick-actions">
+              <button class="btn-action" id="btnExpandAll" onclick="toggleAllAnswers(true)">Expand All</button>
+              <button class="btn-action" id="btnCollapseAll" onclick="toggleAllAnswers(false)">Collapse All</button>
+              <button class="btn-action" onclick="resetCurrentUnit()" style="color:var(--danger);"><span class="desktop-text">Reset Progress</span><span class="mobile-text">Reset</span></button>
+            </div>
+          </div>
+
+          <div class="controls-bottom-row">
+            <div class="filter-pills">
+              <button class="filter-pill active" onclick="setFilter('all', this)">All Questions</button>
+              <button class="filter-pill" onclick="setFilter('2m', this)">2 Marks</button>
+              <button class="filter-pill" id="filterLongBtn" onclick="setFilter('7m', this)">7 Marks</button>
+              <button class="filter-pill" onclick="setFilter('learnt', this)">✅ Learnt</button>
+              <button class="filter-pill" onclick="setFilter('pending', this)">⏳ Pending</button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Banner Card -->
-      <div class="banner-card">
-        <div>
-          <div class="banner-title" id="unitBannerTitle">Unit 1: Introduction to Cyber Security</div>
-          <div class="banner-desc" id="unitBannerDesc">Master all 16 questions strictly ordered per official syllabus with Easy English and Hinglish explanations.</div>
+        <!-- Banner Card -->
+        <div class="banner-card">
+          <div>
+            <div class="banner-title" id="unitBannerTitle">Unit 1</div>
+            <div class="banner-desc" id="unitBannerDesc">Syllabus-ordered unit questions.</div>
+          </div>
+          <div class="banner-stats" id="unitCountBadge">0 Questions</div>
         </div>
-        <div class="banner-stats" id="unitCountBadge">16 Questions</div>
-      </div>
 
-      <!-- Question Cards List -->
-      <div class="questions-wrapper" id="questionList">
-        <!-- Rendered dynamically by JavaScript -->
-      </div>
-    </section>
+        <!-- Question Cards List -->
+        <div class="questions-wrapper" id="questionList">
+          <!-- Rendered dynamically by JavaScript -->
+        </div>
+      </section>
+
+    </div>
   </main>
+
+  <!-- Image Zoom Lightbox Modal (for crisp inspection of cropped state diagrams) -->
+  <div class="img-lightbox-overlay" id="imgLightboxOverlay" onclick="closeImageLightbox()">
+    <div class="img-lightbox-bar" onclick="event.stopPropagation()">
+      <span id="imgLightboxCaption">Original Question Paper Crop</span>
+      <button class="img-lightbox-close" onclick="closeImageLightbox()">✕ Close</button>
+    </div>
+    <div class="img-lightbox-box" onclick="event.stopPropagation()">
+      <img id="imgLightboxImg" src="" alt="Zoomed Question Paper Diagram" />
+    </div>
+  </div>
 
   <!-- Back to Top Button -->
   <button class="btn-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Scroll to top">
@@ -2375,6 +2692,38 @@
     // Question Database
     
     const subjectsData = {
+      tafl: {
+        id: "tafl",
+        name: "Theory of Automata & Formal Languages",
+        shortName: "Automata / TAFL",
+        code: "BCS402 / KCS402 / RCS403 / NCS402",
+        dept: "Department of Computer Science & Engineering • Theory Course: Automata & Formal Languages (TAFL)",
+        hours: "50 Lecture Hours",
+        credits: "3 - 1 - 0 (Credits: 4)",
+        isVisualBank: true,
+        desc: "Comprehensive 50-hour formal computation syllabus covering Chomsky Hierarchy, Finite Automata (DFA, NFA, Mealy/Moore), Regular Expressions & Pumping Lemma, Context-Free Grammars (CNF, GNF, CYK), Pushdown Automata, Turing Machines, Decidability, Halting Problem, 2-Stack PDA & PCP.",
+        units: {
+          unit1: { title: "Unit 1: Preliminaries, Chomsky Hierarchy & Finite Automata", hours: "12h", desc: "12 Lecture Hours • Automata, Grammars, Languages, Chomsky Hierarchy, DFA, NFA, NFA-ε Equivalence, DFA Minimization, Mealy & Moore Machines." },
+          unit2: { title: "Unit 2: Regular Expressions, Grammars & Pumping Lemma", hours: "10h", desc: "10 Lecture Hours • RE Identities, Arden's & Kleene's Theorems, Right & Left Linear Grammars, Closure Properties, Pumping Lemma for Regular Languages." },
+          unit3: { title: "Unit 3: Context-Free Grammars & Pushdown Automata", hours: "10h", desc: "10 Lecture Hours • LMD/RMD, Parse Trees, Ambiguity, Simplification (Useless/Null/Unit), CNF, GNF, CYK, DPDA, NPDA, CFG ↔ PDA Equivalence." },
+          unit4: { title: "Unit 4: Church-Turing Thesis, Turing Machines & Decidability", hours: "10h", desc: "10 Lecture Hours • Turing Machines & Variants, NDTM, Universal TM, Recursive & RE Languages, Closure Properties, Decidability & Diagonalization." },
+          unit5: { title: "Unit 5: Reductions, Halting Problem & Advance Topics", hours: "8h", desc: "8 Lecture Hours • Halting Problem, Undecidable CFL/TM Problems (EQ_CFG, A_TM, E_TM), Two-Way DFA, 2-Stack PDA, PCP & Rice Theorem." },
+          bonus: { title: "⚠️ Out of Syllabus / Legacy University Topics", hours: "7 Qs", desc: "Questions appearing in 2016–2026 AKTU papers that are omitted from the 50-hour PSIT TAFL handout: Myhill-Nerode Theorem, Pumping Lemma for Context-Free Languages, and Linear Bounded Automata (LBA)." }
+        },
+        downloads: [
+          { url: "TAFL_All_Original_PYQ_Papers_Combined.pdf", title: "All 8 Original PYQ Papers (Clubbed Master PDF)", desc: "2016-17 to 2025-26 • Paper 1–8 w/ Verified Paper IDs & Index (22 Pages)", icon: "🗂️", color: "#06b6d4" },
+          { url: "TAFL_PYQ_Unitwise_Questions.pdf", title: "Unit-Wise Visual Question Bank PDF", desc: "All 187 Original Paper Image Crops Sorted Unit 1–5 + Out of Syllabus", icon: "⚙️", color: "#a855f7" },
+          { url: "#", title: "TAFL Solved Solutions & Diagrams", desc: "⏳ Questions & Papers Active • Solutions Dropping Soon", icon: "⏳", color: "#64748b", disabled: true }
+        ],
+        syllabusCards: [
+          { num: "01", title: "Introduction, Preliminaries & Finite Automata", hours: "12 Hours", topics: ["Introduction to Automata, Computability & Complexity; Languages, Grammars & Automata; Types of Grammars (The Chomsky Hierarchy)", "Finite Automata: Deterministic Finite Automaton (DFA), Regular Languages, Minimization of DFAs", "Nondeterministic Finite Automaton (NFA), Equivalence of NFA and DFA (Subset Construction & ε-Closure)", "Finite Automata with Output: The Mealy and Moore Machines, Equivalence & Conversion"] },
+          { num: "02", title: "Regular Expressions, Grammars & Non-Regular Languages", hours: "10 Hours", topics: ["Regular Expression: Formal Definition and Identities, Equivalence with Finite Automata (Arden's Theorem & Kleene's Theorem)", "Regular Grammars: Right Linear and Left Linear Grammars, Equivalence with Regular Languages", "Closure Properties of Regular Languages under Simple Set Operations, Homomorphism & Inverse Homomorphism", "Non-Regular Languages: The Pumping Lemma for Regular Languages & Pigeonhole Principle"] },
+          { num: "03", title: "Context-Free Grammars & Pushdown Automata", hours: "10 Hours", topics: ["Context-Free Grammars (CFG): Leftmost & Rightmost Derivations, Derivation Trees, Parsing & Membership, Ambiguity & Inherent Ambiguity", "Simplification & Normal Forms: Elimination of Useless, Null (ε) & Unit Productions; Chomsky Normal Form (CNF), Greibach Normal Form (GNF), CYK Algorithm", "Pushdown Automata (PDA): Deterministic (DPDA) & Nondeterministic (NPDA), Final State vs Empty Stack Acceptance, Equivalence of PDA and CFG", "Closure Properties of Context-Free Languages under Simple Set Operations"] },
+          { num: "04", title: "Turing Machines, Recursive/RE Languages & Decidability", hours: "10 Hours", topics: ["The Church-Turing Thesis: Turing Machines (Formal Definition, Examples, Programming Techniques & Variants including UTM & Multi-Tape TM)", "Nondeterministic Turing Machines (NDTM), Recursive and Recursively Enumerable Languages", "Closure Properties of Recursive and Recursively Enumerable Languages under Simple Set Operations", "Decidability concerning Regular & CFL; Undecidability: Diagonalization Method & Membership Problem (A_TM)"] },
+          { num: "05", title: "Reductions, Undecidability & Advance Topics", hours: "8 Hours", topics: ["Reduction: The Halting Problem of Turing Machines", "Undecidable Problems concerning CFL (EQ_CFG) and Decision Problems concerning Turing Machines (A_TM, E_TM, EQ_TM)", "Advance Automata Models: Two-Way DFA and 2-Stack Pushdown Automata (2-Stack PDA for a^n b^n c^n)", "Undecidable Problems & Theorems: The Post Correspondence Problem (PCP & Modified PCP) and Rice's Theorem"] }
+        ],
+        questions: {"unit1": [{"id": "tafl_2526_q1a", "title": "Define Deterministic Finite Automata (DFA).", "marks": 2, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q1(a)", "topic": "Finite Automata (DFA)", "img": "assets/tafl/2526_q1a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2526_q1b", "title": "Design a DFA to accept all strings with 'abb' as substring over {a, b}.", "marks": 2, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q1(b)", "topic": "DFA Design", "img": "assets/tafl/2526_q1b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2526_q2a", "title": "Design a DFA accepting strings containing '00' as substring but not '000' as substring.", "marks": 7, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q2(a)", "topic": "DFA Design", "img": "assets/tafl/2526_q2a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2526_q3a", "title": "Define Non-Deterministic Finite Automata. Design an NFA accepting strings over {0,1} containing substring 1101.", "marks": 7, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q3(a)", "topic": "NFA Design", "img": "assets/tafl/2526_q3a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2526_q3b", "title": "Define Moore machine. Design a Moore machine to generate 1's complement of binary numbers.", "marks": 7, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q3(b)", "topic": "Moore Machine", "img": "assets/tafl/2526_q3b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q1a", "title": "Define the term Alphabet in the context of automata theory.", "marks": 2, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q1(a)", "topic": "Preliminaries (Alphabet)", "img": "assets/tafl/2425_q1a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q1b", "title": "Differentiate between DFA and NFA.", "marks": 2, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q1(b)", "topic": "DFA vs NFA", "img": "assets/tafl/2425_q1b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q2a", "title": "Prove that every NFA has an equivalent DFA. Show subset construction for given NFA.", "marks": 7, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q2(a)", "topic": "NFA to DFA Equivalence", "img": "assets/tafl/2425_q2a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q3a", "title": "Construct a DFA corresponding to the given NFA state diagram.", "marks": 7, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q3(a)", "topic": "NFA to DFA (Diagram)", "img": "assets/tafl/2425_q3a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q3b", "title": "Express in the minimum state automata equivalent to the DFA in the given figure.", "marks": 7, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q3(b)", "topic": "DFA Minimization (Diagram)", "img": "assets/tafl/2425_q3b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q1a", "title": "Give mathematical definition of DFA. Differentiate between NFA and DFA.", "marks": 2, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q1(a)", "topic": "DFA vs NFA", "img": "assets/tafl/2324_q1a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q1b", "title": "Construct DFA to accept strings that always end with 101 over {0,1}.", "marks": 2, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q1(b)", "topic": "DFA Design", "img": "assets/tafl/2324_q1b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q2a", "title": "Construct Finite Automata (DFA) accepting binary numbers divisible by 4 over {0,1}.", "marks": 7, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q2(a)", "topic": "DFA Divisibility", "img": "assets/tafl/2324_q2a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q3a", "title": "Construct a DFA corresponding to the given NFA with epsilon moves diagram.", "marks": 7, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q3(a)", "topic": "NFA with Epsilon to DFA (Diagram)", "img": "assets/tafl/2324_q3a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q3b", "title": "Express in the minimum state automata equivalent to the DFA described in figure.", "marks": 7, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q3(b)", "topic": "DFA Minimization (Diagram)", "img": "assets/tafl/2324_q3b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q1a", "title": "What do you understand by grammar?", "marks": 2, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q1(a)", "topic": "Preliminaries (Grammar)", "img": "assets/tafl/2223_q1a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q1b", "title": "What do you mean by epsilon-Closure in Finite Automata?", "marks": 2, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q1(b)", "topic": "Epsilon-Closure", "img": "assets/tafl/2223_q1b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q1f", "title": "Explain Chomsky Hierarchy.", "marks": 2, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q1(f)", "topic": "Chomsky Hierarchy", "img": "assets/tafl/2223_q1f.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q2a", "title": "Construct a DFA for ternary number divisible by 4.", "marks": 10, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q2(a)", "topic": "DFA Divisibility", "img": "assets/tafl/2223_q2a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q3a", "title": "Construct a DFA equivalent to the given NFA diagram.", "marks": 10, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q3(a)", "topic": "NFA to DFA (Diagram)", "img": "assets/tafl/2223_q3a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q3b", "title": "Construct minimum state automata equivalent to DFA whose transition table Q0..Q7 is given.", "marks": 10, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q3(b)", "topic": "DFA Minimization (Table)", "img": "assets/tafl/2223_q3b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q1a", "title": "Define Alphabet and String in Automata Theory.", "marks": 2, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q1(a)", "topic": "Preliminaries (Alphabet & String)", "img": "assets/tafl/2122_q1a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q1b", "title": "Give the definition of Deterministic Finite Automaton (DFA).", "marks": 2, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q1(b)", "topic": "Finite Automata (DFA)", "img": "assets/tafl/2122_q1b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q2c", "title": "Give complete description about the Chomsky Hierarchy.", "marks": 10, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q2(c)", "topic": "Chomsky Hierarchy", "img": "assets/tafl/2122_q2c.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q4a", "title": "Construct NFA accepting strings where 3rd symbol from right end is always 'a' over {a,b}.", "marks": 10, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q4(a)", "topic": "NFA Design", "img": "assets/tafl/2122_q4a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q6b", "title": "Minimize the given DFA shown in Figure A.", "marks": 10, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q6(b)", "topic": "DFA Minimization (Diagram)", "img": "assets/tafl/2122_q6b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q1a", "title": "For given L1=epsilon, L2={a}, L3=empty set, compute L1 L2* U L3*.", "marks": 2, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q1(a)", "topic": "Preliminaries (Languages)", "img": "assets/tafl/1819_q1a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q1b", "title": "Design FA to accept the string that always ends with 101.", "marks": 2, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q1(b)", "topic": "Finite Automata Design", "img": "assets/tafl/1819_q1b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q1e", "title": "What do you mean by epsilon-Closure in FA?", "marks": 2, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q1(e)", "topic": "Epsilon-Closure", "img": "assets/tafl/1819_q1e.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q2a", "title": "Construct minimum state DFA from given FA (Fig. 1).", "marks": 7, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q2(a)", "topic": "DFA Minimization (Diagram)", "img": "assets/tafl/1819_q2a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q3a", "title": "Design FA for ternary number divisible by 5.", "marks": 7, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q3(a)", "topic": "DFA Divisibility", "img": "assets/tafl/1819_q3a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q1a", "title": "Define alphabet, string and language.", "marks": 2, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q1(a)", "topic": "Preliminaries", "img": "assets/tafl/1718_q1a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q1c", "title": "Design an NFA accepting strings over {a,b} containing substring 'abba'.", "marks": 2, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q1(c)", "topic": "NFA Design", "img": "assets/tafl/1718_q1c.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q1d", "title": "Define Chomsky hierarchy.", "marks": 2, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q1(d)", "topic": "Chomsky Hierarchy", "img": "assets/tafl/1718_q1d.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q1f", "title": "Convert NFA into equivalent DFA by taking a suitable example.", "marks": 2, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q1(f)", "topic": "NFA to DFA Equivalence", "img": "assets/tafl/1718_q1f.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q2a", "title": "Define DFA and design DFA accepting binary number divisible by 5.", "marks": 7, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q2(a)", "topic": "DFA Divisibility", "img": "assets/tafl/1718_q2a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q3a", "title": "Describe Mealy and Moore machines. Convert Mealy machine in Fig. 2 into Moore Machine.", "marks": 7, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q3(a)", "topic": "Mealy to Moore (Diagram)", "img": "assets/tafl/1718_q3a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q3b", "title": "Construct minimum state automata equivalent to DFA described by Fig. 3.", "marks": 7, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q3(b)", "topic": "DFA Minimization (Diagram)", "img": "assets/tafl/1718_q3b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q1a", "title": "Design DFA accepting even number of a's and even number of b's.", "marks": 2, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q1(a)", "topic": "DFA Design", "img": "assets/tafl/1617_q1a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q1b", "title": "Consider the DFA given in diagram and identify language L accepted by it.", "marks": 2, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q1(b)", "topic": "DFA Language (Diagram)", "img": "assets/tafl/1617_q1b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q2a_i", "title": "Convert the NFA-epsilon shown in diagram to equivalent DFA.", "marks": 10, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q2(a)(i)", "topic": "NFA-Epsilon to DFA (Diagram)", "img": "assets/tafl/1617_q2a_i.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q2a_ii", "title": "Check with comparison method for testing equivalence of two FA given in diagram.", "marks": 10, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q2(a)(ii)", "topic": "FA Equivalence (Diagram)", "img": "assets/tafl/1617_q2a_ii.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q3a", "title": "Minimize the finite automata shown in the given diagram.", "marks": 15, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q3(a)", "topic": "DFA Minimization (Diagram)", "img": "assets/tafl/1617_q3a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q3b", "title": "Compute epsilon-closure for the given NFA diagram and convert into DFA.", "marks": 15, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q3(b)", "topic": "Epsilon-Closure & DFA (Diagram)", "img": "assets/tafl/1617_q3b.webp", "ansEn": null, "ansHi": null}], "unit2": [{"id": "tafl_2526_q1c", "title": "Find the shortest string not in language of regular expression a*(ba)*.", "marks": 2, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q1(c)", "topic": "Regular Expressions", "img": "assets/tafl/2526_q1c.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2526_q1d", "title": "State the Pigeonhole Principle (foundation for Pumping Lemma of Regular Languages).", "marks": 2, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q1(d)", "topic": "Pigeonhole Principle", "img": "assets/tafl/2526_q1d.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2526_q2b", "title": "Using pumping lemma show that L = {a^n b^(2n) | n>=1} is not regular.", "marks": 7, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q2(b)", "topic": "Pumping Lemma (Regular)", "img": "assets/tafl/2526_q2b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2526_q4a", "title": "Write regular expression for strings over {0,1} and starting with 10101.", "marks": 7, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q4(a)", "topic": "Regular Expression Design", "img": "assets/tafl/2526_q4a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2526_q4b", "title": "Construct regular expression for given DFA using Arden's theorem.", "marks": 7, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q4(b)", "topic": "Arden's Theorem (Diagram)", "img": "assets/tafl/2526_q4b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q1c", "title": "Write regular expression for binary strings over {0,1} ending with 01.", "marks": 2, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q1(c)", "topic": "Regular Expression Design", "img": "assets/tafl/2425_q1c.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q2b", "title": "Prove using Arden's Theorem the regular expression for transition diagram A(start)->B(final).", "marks": 7, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q2(b)", "topic": "Arden's Theorem", "img": "assets/tafl/2425_q2b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q2c", "title": "Convert the regular grammar S->aA|bB, A->aS|a, B->bS|b to Finite Automaton.", "marks": 7, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q2(c)", "topic": "Regular Grammar to FA", "img": "assets/tafl/2425_q2c.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q4a", "title": "Using Pumping Lemma show L = {a^n b^n c^n | n>=0} is not regular.", "marks": 7, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q4(a)", "topic": "Pumping Lemma (Regular)", "img": "assets/tafl/2425_q4a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q4b", "title": "Prove that (a+b)*a(a+b)* is a regular language using Arden's Theorem.", "marks": 7, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q4(b)", "topic": "Arden's Theorem", "img": "assets/tafl/2425_q4b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q1c", "title": "Give RE for binary strings having two consecutive 0s and two consecutive 1s.", "marks": 2, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q1(c)", "topic": "Regular Expression Design", "img": "assets/tafl/2324_q1c.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q2b", "title": "Compute regular expression using Arden's Theorem for the given DFA diagram.", "marks": 7, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q2(b)", "topic": "Arden's Theorem (Diagram)", "img": "assets/tafl/2324_q2b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q2c", "title": "Write equivalent left linear grammar from the given right linear grammar.", "marks": 7, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q2(c)", "topic": "Regular Grammars (RLG to LLG)", "img": "assets/tafl/2324_q2c.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q4a", "title": "State Pumping Lemma for Regular Language. Show L={a^p | p is prime} is not regular.", "marks": 7, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q4(a)", "topic": "Pumping Lemma (Regular)", "img": "assets/tafl/2324_q4a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q4b", "title": "Discuss closure properties (union, concatenation, complement, intersection, difference) of regular language.", "marks": 7, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q4(b)", "topic": "Closure Properties (Regular)", "img": "assets/tafl/2324_q4b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q1c", "title": "State Arden's Theorem.", "marks": 2, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q1(c)", "topic": "Arden's Theorem", "img": "assets/tafl/2223_q1c.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q1d", "title": "State Kleene's Theorem.", "marks": 2, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q1(d)", "topic": "Kleene's Theorem", "img": "assets/tafl/2223_q1d.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q2b", "title": "Determine FA accepted by regular expression (0+1)*0(0+1)*0(0+1)* and state language.", "marks": 10, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q2(b)", "topic": "RE to FA Conversion", "img": "assets/tafl/2223_q2b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q4a", "title": "Find regular expression corresponding to the finite automata given below.", "marks": 10, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q4(a)", "topic": "RE from FA (Diagram)", "img": "assets/tafl/2223_q4a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q4b", "title": "State pumping lemma for regular language. Prove L={a^p | p is prime} is not regular.", "marks": 10, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q4(b)", "topic": "Pumping Lemma (Regular)", "img": "assets/tafl/2223_q4b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q5b", "title": "Explain Closure properties of regular language.", "marks": 10, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q5(b)", "topic": "Closure Properties (Regular)", "img": "assets/tafl/2223_q5b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q1c", "title": "Explain in brief about Kleene's Theorem.", "marks": 2, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q1(c)", "topic": "Kleene's Theorem", "img": "assets/tafl/2122_q1c.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q1f", "title": "What are Right Linear grammar and Left Linear grammars?", "marks": 2, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q1(f)", "topic": "Regular Grammars", "img": "assets/tafl/2122_q1f.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q2b", "title": "Prove Complement, Homomorphism, Inverse Homomorphism and Closure of Regular Language is Regular.", "marks": 10, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q2(b)", "topic": "Closure Properties (Regular)", "img": "assets/tafl/2122_q2b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q3b", "title": "Explain in detail about Pumping Lemma and its application for Regular Languages.", "marks": 10, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q3(b)", "topic": "Pumping Lemma (Regular)", "img": "assets/tafl/2122_q3b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q5a", "title": "Prove that language L = {a^n b^n : n>=0} is not a regular language.", "marks": 10, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q5(a)", "topic": "Pumping Lemma (Regular)", "img": "assets/tafl/2122_q5a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q6a", "title": "Prove Complement, Homomorphism, Closure and Inverse Homomorphism of Regular language is Regular.", "marks": 10, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q6(a)", "topic": "Closure Properties (Regular)", "img": "assets/tafl/2122_q6a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q1c", "title": "Write regular expression for strings where number of a's is divisible by 3 over {a,b}.", "marks": 2, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q1(c)", "topic": "Regular Expression Design", "img": "assets/tafl/1819_q1c.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q2b", "title": "Find regular expression corresponding to finite automata given in Fig. 2.", "marks": 7, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q2(b)", "topic": "RE from FA (Diagram)", "img": "assets/tafl/1819_q2b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q4a", "title": "Prove that language L = {a^n b^n} is not regular.", "marks": 7, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q4(a)", "topic": "Pumping Lemma (Regular)", "img": "assets/tafl/1819_q4a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q4b", "title": "Explain Closure properties of regular expression.", "marks": 7, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q4(b)", "topic": "Closure Properties (RE)", "img": "assets/tafl/1819_q4b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q1b", "title": "Design regular expression accepting strings over {a,b} with exactly 2 a's.", "marks": 2, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q1(b)", "topic": "Regular Expression Design", "img": "assets/tafl/1718_q1b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q2b", "title": "State recursive definition of RE and construct RE for transition diagram Fig. 1.", "marks": 7, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q2(b)", "topic": "RE Definition & Conversion (Diagram)", "img": "assets/tafl/1718_q2b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q4a", "title": "State Pumping Lemma for regular sets. Show L={a^p | p is prime} is not regular.", "marks": 7, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q4(a)", "topic": "Pumping Lemma (Regular)", "img": "assets/tafl/1718_q4a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q4b", "title": "Discuss closure properties (concatenation, union, intersection, complement) of regular languages.", "marks": 7, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q4(b)", "topic": "Closure Properties (Regular)", "img": "assets/tafl/1718_q4b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q1c", "title": "State the pumping lemma theorem for regular languages.", "marks": 2, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q1(c)", "topic": "Pumping Lemma (Regular)", "img": "assets/tafl/1617_q1c.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q1d", "title": "Convert the FA diagram given below to left linear grammar.", "marks": 2, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q1(d)", "topic": "FA to Left Linear Grammar (Diagram)", "img": "assets/tafl/1617_q1d.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q2b", "title": "Prove Complement, Homomorphism, Inverse Homomorphism and closure of regular language is regular.", "marks": 10, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q2(b)", "topic": "Closure Properties (Regular)", "img": "assets/tafl/1617_q2b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q2c", "title": "State and prove Kleene's theorem with an example.", "marks": 10, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q2(c)", "topic": "Kleene's Theorem", "img": "assets/tafl/1617_q2c.webp", "ansEn": null, "ansHi": null}], "unit3": [{"id": "tafl_2526_q1e", "title": "Explain difference between non-generating and unreachable symbols.", "marks": 2, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q1(e)", "topic": "CFG Simplification", "img": "assets/tafl/2526_q1e.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2526_q1f", "title": "Define acceptance by final state and acceptance by empty stack in a PDA.", "marks": 2, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q1(f)", "topic": "PDA Acceptance Modes", "img": "assets/tafl/2526_q1f.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2526_q2c", "title": "Remove epsilon-productions from grammar S->AB|BC, A->aA|e, B->bB|e, C->c.", "marks": 7, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q2(c)", "topic": "Eliminate Epsilon Productions", "img": "assets/tafl/2526_q2c.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2526_q2d", "title": "Construct PDA that accepts L = {a^n b^(2n) | n>=1}.", "marks": 7, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q2(d)", "topic": "PDA Construction", "img": "assets/tafl/2526_q2d.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2526_q5a", "title": "Define GNF. Convert CFG S->CD, C->DS|d, D->SC|c into GNF.", "marks": 7, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q5(a)", "topic": "Greibach Normal Form (GNF)", "img": "assets/tafl/2526_q5a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2526_q5b", "title": "What is ambiguity in CFG? Construct CFG for L={a^n b^n | n>=0}.", "marks": 7, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q5(b)", "topic": "Ambiguity & CFG Design", "img": "assets/tafl/2526_q5b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2526_q6b", "title": "Why are NPDAs more powerful than DPDAs? Give example accepted by NPDA but not DPDA.", "marks": 7, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q6(b)", "topic": "NPDA vs DPDA", "img": "assets/tafl/2526_q6b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q1d", "title": "What is the ambiguity in Context-Free Grammars (CFGs)?", "marks": 2, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q1(d)", "topic": "Ambiguity in CFG", "img": "assets/tafl/2425_q1d.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q1e", "title": "Construct a CFG for language L = {a^n b^n | n>=0}.", "marks": 2, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q1(e)", "topic": "CFG Construction", "img": "assets/tafl/2425_q1e.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q1f", "title": "Find whether grammar S->S*S|S+S|a is ambiguous or not.", "marks": 2, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q1(f)", "topic": "Ambiguity Check", "img": "assets/tafl/2425_q1f.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q2d", "title": "Design a PDA that accepts L = {ww^R | w in {a,b}*}.", "marks": 7, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q2(d)", "topic": "PDA Construction", "img": "assets/tafl/2425_q2d.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q5a", "title": "Convert CFG S->aSB|e, B->b into Chomsky Normal Form (CNF).", "marks": 7, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q5(a)", "topic": "Chomsky Normal Form (CNF)", "img": "assets/tafl/2425_q5a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q5b", "title": "Prove using derivation trees whether S->aSb|e is ambiguous. Explain ambiguity.", "marks": 7, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q5(b)", "topic": "Derivation Trees & Ambiguity", "img": "assets/tafl/2425_q5b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q6a", "title": "Simplify CFG S->AbaC, A->BC, B->b|e, C->D|e, D->d.", "marks": 7, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q6(a)", "topic": "CFG Simplification", "img": "assets/tafl/2425_q6a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q6b", "title": "Design a PDA to accept palindromes over {a,b}.", "marks": 7, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q6(b)", "topic": "PDA Construction", "img": "assets/tafl/2425_q6b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q1d", "title": "Compute Language generated by CFG P={S->SS, S->ab, S->ba, S->e}.", "marks": 2, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q1(d)", "topic": "Language of CFG", "img": "assets/tafl/2324_q1d.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q1e", "title": "Determine leftmost derivation for string 00110101 from given grammar G.", "marks": 2, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q1(e)", "topic": "Leftmost Derivation", "img": "assets/tafl/2324_q1e.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q2d", "title": "Differentiate DPDA and NPDA. Construct PDA accepting L={a^n b^n | n>=1}.", "marks": 7, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q2(d)", "topic": "DPDA vs NPDA & PDA Design", "img": "assets/tafl/2324_q2d.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q5a", "title": "Reduce given grammar G to Chomsky Normal Form.", "marks": 7, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q5(a)", "topic": "Chomsky Normal Form (CNF)", "img": "assets/tafl/2324_q5a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q5b", "title": "Design CFG for (i) L={0^m 1^n | m!=n}, (ii) L={a^p b^q c^r | p+q=r}.", "marks": 7, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q5(b)", "topic": "CFG Design", "img": "assets/tafl/2324_q5b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q6a", "title": "Construct PDA equivalent to CFG S->0S1|A, A->1A0|S|e.", "marks": 7, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q6(a)", "topic": "CFG to PDA Equivalence", "img": "assets/tafl/2324_q6a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q6b", "title": "Find equivalent CFG of the given PDA P=({q0,q1},{a,b},...).", "marks": 7, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q6(b)", "topic": "PDA to CFG Equivalence", "img": "assets/tafl/2324_q6b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q1e", "title": "Derive the CFG for (a+b)*.", "marks": 2, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q1(e)", "topic": "CFG from Regular Expression", "img": "assets/tafl/2223_q1e.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q1h", "title": "Draw the graphical representation for PDA.", "marks": 2, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q1(h)", "topic": "PDA Representation", "img": "assets/tafl/2223_q1h.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q2c", "title": "Convert grammar S->ABD|AC, A->aA|bAa|a, ... into Chomsky Normal Form.", "marks": 10, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q2(c)", "topic": "Chomsky Normal Form (CNF)", "img": "assets/tafl/2223_q2c.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q2d", "title": "Design a PDA for language L={WW^T | W=(a+b)*}.", "marks": 10, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q2(d)", "topic": "PDA Construction", "img": "assets/tafl/2223_q2d.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q5a", "title": "Determine if CFG G (E->E+E|E-E|E*E|E/E|E^E|N) is ambiguous; construct unambiguous CFG.", "marks": 10, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q5(a)", "topic": "Ambiguity & Unambiguous CFG", "img": "assets/tafl/2223_q5a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q6b", "title": "Generate CFG for the given PDA M with specified delta transitions.", "marks": 10, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q6(b)", "topic": "PDA to CFG Equivalence", "img": "assets/tafl/2223_q6b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q1d", "title": "Define Context Free Grammar (CFG).", "marks": 2, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q1(d)", "topic": "Context Free Grammar", "img": "assets/tafl/2122_q1d.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q1e", "title": "Write Context Free Grammar (CFG) for regular expression (0+1)*.", "marks": 2, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q1(e)", "topic": "CFG for RE", "img": "assets/tafl/2122_q1e.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q1g", "title": "Discuss briefly about Push Down Automata (PDA).", "marks": 2, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q1(g)", "topic": "Pushdown Automata", "img": "assets/tafl/2122_q1g.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q2d", "title": "Convert grammar S->aAA, A->a|aS|bS to PDA accepting by Empty stack.", "marks": 10, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q2(d)", "topic": "CFG to PDA (Empty Stack)", "img": "assets/tafl/2122_q2d.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q2e", "title": "Compute string w=aababbb with Leftmost and Rightmost derivation tree for S->aSS, A->b.", "marks": 10, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q2(e)", "topic": "Derivations & Parse Trees", "img": "assets/tafl/2122_q2e.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q7b", "title": "Check whether grammar R->R+R/RR/R*/a/b/c is ambiguous using w=a+b*c.", "marks": 10, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q7(b)", "topic": "Ambiguity Check", "img": "assets/tafl/2122_q7b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q1d", "title": "Construct CFG for Language L = {a^(2n) b^n | n>=3}.", "marks": 2, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q1(d)", "topic": "CFG Construction", "img": "assets/tafl/1819_q1d.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q2c", "title": "Convert CFG S->AA|a, A->SS|b to equivalent GNF.", "marks": 7, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q2(c)", "topic": "Greibach Normal Form (GNF)", "img": "assets/tafl/1819_q2c.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q2d", "title": "Design PDA for language L = {a^i b^j c^k | i=j or j=k}.", "marks": 7, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q2(d)", "topic": "PDA Construction", "img": "assets/tafl/1819_q2d.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q5a", "title": "Design CFG for (i) L={0^m 1^n | m!=n}, (ii) L={a^l b^m c^n | l+m=n}.", "marks": 7, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q5(a)", "topic": "CFG Construction", "img": "assets/tafl/1819_q5a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q6a", "title": "Design PDA for Language L={WW^R | W={a,b}*}.", "marks": 7, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q6(a)", "topic": "PDA Construction", "img": "assets/tafl/1819_q6a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q6b", "title": "Generate CFG for the given PDA M with specified delta transitions.", "marks": 7, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q6(b)", "topic": "PDA to CFG Equivalence", "img": "assets/tafl/1819_q6b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q1e", "title": "Is context free language closed under union? If yes, give an example.", "marks": 2, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q1(e)", "topic": "Closure Properties (CFL)", "img": "assets/tafl/1718_q1e.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q1g", "title": "Remove useless productions from S->AB|ab, A->aA|B|a, B->D|E.", "marks": 2, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q1(g)", "topic": "CFG Simplification", "img": "assets/tafl/1718_q1g.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q2c", "title": "Reduce given grammar G to Chomsky Normal Form.", "marks": 7, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q2(c)", "topic": "Chomsky Normal Form (CNF)", "img": "assets/tafl/1718_q2c.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q2d", "title": "What is PDA? Design PDA for language L = {wcw^R | w in {a,b}*}.", "marks": 7, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q2(d)", "topic": "PDA Construction", "img": "assets/tafl/1718_q2d.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q5a", "title": "Discuss inherent ambiguity of CFLs; construct CFG for L={a^i b^j c^k | i=j or j=k}.", "marks": 7, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q5(a)", "topic": "Inherent Ambiguity & CFG", "img": "assets/tafl/1718_q5a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q5b", "title": "Define parse tree. Find parse tree for abbcde; check ambiguity.", "marks": 7, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q5(b)", "topic": "Parse Tree & Ambiguity", "img": "assets/tafl/1718_q5b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q6b", "title": "Construct PDA equivalent to CFG productions S->aAA, A->aS|bS|a.", "marks": 7, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q6(b)", "topic": "CFG to PDA Equivalence", "img": "assets/tafl/1718_q6b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q1e", "title": "Check whether R->R+R/RR/R*/a/b/c is ambiguous for w=a+b*c.", "marks": 2, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q1(e)", "topic": "Ambiguity Check", "img": "assets/tafl/1617_q1e.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q1f", "title": "Identify strings obtained from grammar S->aB/bA, A->a/aS/bAA, B->b/bS/aBB.", "marks": 2, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q1(f)", "topic": "CFG Language Derivation", "img": "assets/tafl/1617_q1f.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q1g", "title": "Define PDA. Draw graphical representation for PDA.", "marks": 2, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q1(g)", "topic": "PDA Representation", "img": "assets/tafl/1617_q1g.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q1h", "title": "Design a PDA accepting set of balanced parenthesis.", "marks": 2, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q1(h)", "topic": "PDA Design", "img": "assets/tafl/1617_q1h.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q1i", "title": "Eliminate unit productions in grammar S->A/bb, A->B/b, B->S/a.", "marks": 2, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q1(i)", "topic": "Eliminate Unit Productions", "img": "assets/tafl/1617_q1i.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q2d", "title": "Compute string aababbb with LMD, RMD and derivation tree for S->aSS, A->b.", "marks": 10, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q2(d)", "topic": "Derivations & Parse Tree", "img": "assets/tafl/1617_q2d.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q2e_ii", "title": "Construct a PDA that accepts L = {ww^R | w=(a+b)*}.", "marks": 10, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q2(e)(ii)", "topic": "PDA Construction", "img": "assets/tafl/1617_q2e_ii.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q2f_i", "title": "Convert CFG S->XY|Xn|p, X->mX|m, Y->Xn|o into CNF.", "marks": 10, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q2(f)(i)", "topic": "Chomsky Normal Form (CNF)", "img": "assets/tafl/1617_q2f_i.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q2f_ii", "title": "Convert CFG S->ASA|aB, A->B|S, B->b|e into CNF.", "marks": 10, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q2(f)(ii)", "topic": "Chomsky Normal Form (CNF)", "img": "assets/tafl/1617_q2f_ii.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q4a", "title": "Construct PDA to accept L = {0^n 1^n | n >= 0}.", "marks": 15, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q4(a)", "topic": "PDA Construction", "img": "assets/tafl/1617_q4a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q4b", "title": "Construct a PDA from CFG S->XS|e, A->aXb|Ab|ab.", "marks": 15, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q4(b)", "topic": "CFG to PDA Equivalence", "img": "assets/tafl/1617_q4b.webp", "ansEn": null, "ansHi": null}], "unit4": [{"id": "tafl_2526_q7a", "title": "What is a Universal Turing Machine (UTM)? How does it simulate other Turing Machines?", "marks": 7, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q7(a)", "topic": "Universal Turing Machine", "img": "assets/tafl/2526_q7a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2526_q7b", "title": "Design a Turing machine that accepts L = {0^(2n) / n>=0}.", "marks": 7, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q7(b)", "topic": "Turing Machine Design", "img": "assets/tafl/2526_q7b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q1g", "title": "Design a Turing Machine to accept language L = {a^n b^n | n>=1}.", "marks": 2, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q1(g)", "topic": "Turing Machine Design", "img": "assets/tafl/2425_q1g.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q2e", "title": "Design Turing Machine computing f(n)=n+1 where n is unary.", "marks": 7, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q2(e)", "topic": "TM Computing Functions", "img": "assets/tafl/2425_q2e.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q7a", "title": "Explain Universal Turing Machine. Construct TM computing f(n)=2n for unary input.", "marks": 7, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q7(a)", "topic": "UTM & TM Functions", "img": "assets/tafl/2425_q7a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q1g", "title": "Explain Multi Tape Turing Machine.", "marks": 2, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q1(g)", "topic": "TM Variants (Multi-Tape)", "img": "assets/tafl/2324_q1g.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q2e", "title": "Differentiate Deterministic TM and Non-Deterministic TM. Design TM for L={ww | w in (a+b)*}.", "marks": 7, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q2(e)", "topic": "DTM vs NDTM & TM Design", "img": "assets/tafl/2324_q2e.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q7a", "title": "Construct TM accepting L={a^(2n) b^n | n>=1} and show ID for string aaaabb.", "marks": 7, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q7(a)", "topic": "TM Design & ID Trace", "img": "assets/tafl/2324_q7a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q2e", "title": "Write short notes on: (i) Church's Thesis, (ii) Recursive & Recursively Enumerable Language.", "marks": 10, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q2(e)", "topic": "Church's Thesis & Recursive/RE", "img": "assets/tafl/2223_q2e.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q7a", "title": "Design a Turing Machine for language L = {a^n b^n c^n | n>=1}.", "marks": 10, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q7(a)", "topic": "Turing Machine Design", "img": "assets/tafl/2223_q7a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q1i", "title": "What do you mean by basic Turing Machine Model?", "marks": 2, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q1(i)", "topic": "Turing Machine Model", "img": "assets/tafl/2122_q1i.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q2a", "title": "Explain in detail Turing Church's Thesis and Recursively Enumerable languages.", "marks": 10, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q2(a)", "topic": "Church-Turing Thesis & RE", "img": "assets/tafl/2122_q2a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q3a", "title": "Short notes: (i) TM as Computer of Integer Functions, (ii) Universal Turing machine.", "marks": 10, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q3(a)", "topic": "TM Integer Functions & UTM", "img": "assets/tafl/2122_q3a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q5b", "title": "Design a Turing Machine for language L = {a^n b^n c^n | n>=1}.", "marks": 10, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q5(b)", "topic": "Turing Machine Design", "img": "assets/tafl/2122_q5b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q7a", "title": "Explain (i) Closure properties of Regular Languages, (ii) Decidability - Decision properties of Regular Languages.", "marks": 10, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q7(a)", "topic": "Decidability (+ Closure Regular)", "img": "assets/tafl/2122_q7a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q1f", "title": "Explain Universal Turing Machine.", "marks": 2, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q1(f)", "topic": "Universal Turing Machine", "img": "assets/tafl/1819_q1f.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q2e", "title": "Design a TM for language L = {a^(n+2) b^n | n>0}.", "marks": 7, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q2(e)", "topic": "Turing Machine Design", "img": "assets/tafl/1819_q2e.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q7a", "title": "Design a TM for language L = {a^n b^n c^n | n>=1}.", "marks": 7, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q7(a)", "topic": "Turing Machine Design", "img": "assets/tafl/1819_q7a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q2e", "title": "Define Turing Machine. Construct TM for L = {a^n b^n | n>0}.", "marks": 7, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q2(e)", "topic": "Turing Machine Design", "img": "assets/tafl/1718_q2e.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q1j", "title": "What are checking off symbols?", "marks": 2, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q1(j)", "topic": "TM Techniques (Checking Off)", "img": "assets/tafl/1617_q1j.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q2g", "title": "Design a TM to recognize all strings consisting of odd number of alpha's.", "marks": 10, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q2(g)", "topic": "Turing Machine Design", "img": "assets/tafl/1617_q2g.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q5a", "title": "Prove that single tape machines can simulate multi tape machines.", "marks": 15, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q5(a)", "topic": "TM Variants Simulation", "img": "assets/tafl/1617_q5a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q5b", "title": "Design a TM to recognize all strings consisting of odd number of alpha's.", "marks": 15, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q5(b)", "topic": "Turing Machine Design", "img": "assets/tafl/1617_q5b.webp", "ansEn": null, "ansHi": null}], "unit5": [{"id": "tafl_2526_q2e", "title": "Define Post Correspondence Problem (PCP). Why is it considered undecidable?", "marks": 7, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q2(e)", "topic": "Post Correspondence Problem (PCP)", "img": "assets/tafl/2526_q2e.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2526_q6a", "title": "Design Two Stack Pushdown Automata for language L = {a^n b^n c^n | n>=1}.", "marks": 7, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q6(a)", "topic": "2-Stack PDA", "img": "assets/tafl/2526_q6a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2425_q7b", "title": "Discuss Post's Correspondence Problem (PCP) with an example showing undecidability.", "marks": 7, "paper": "Paper 2 (2024-25) \u2022 BCS402 \u2022 QP25EP1_290", "qNum": "Q7(b)", "topic": "Post Correspondence Problem (PCP)", "img": "assets/tafl/2425_q7b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q1f", "title": "Explain concept of two stack PDA with an example accepted by 2-stack PDA but not 1-stack PDA.", "marks": 2, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q1(f)", "topic": "2-Stack PDA", "img": "assets/tafl/2324_q1f.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2324_q7b", "title": "Explain any two: Universal TM, Post Correspondence Problem, Recursive & RE Languages.", "marks": 7, "paper": "Paper 3 (2023-24) \u2022 BCS402 \u2022 Paper ID: 411411", "qNum": "Q7(b)", "topic": "PCP, UTM & Recursive/RE", "img": "assets/tafl/2324_q7b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q1i", "title": "Explain Halting Problem of Turing Machine.", "marks": 2, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q1(i)", "topic": "Halting Problem", "img": "assets/tafl/2223_q1i.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q6a", "title": "Design a two stack PDA for language L = {a^n b^n c^n | n>=1}.", "marks": 10, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q6(a)", "topic": "2-Stack PDA", "img": "assets/tafl/2223_q6a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q7b", "title": "Short notes on: (i) Variants of TM, (ii) Post Correspondence problem, (iii) Universal TM.", "marks": 10, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q7(b)", "topic": "PCP, Variants of TM & UTM", "img": "assets/tafl/2223_q7b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q1h", "title": "What do you mean by Two stack Pushdown Automata?", "marks": 2, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q1(h)", "topic": "2-Stack PDA", "img": "assets/tafl/2122_q1h.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q1j", "title": "What do you understand by the Halting Problem?", "marks": 2, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q1(j)", "topic": "Halting Problem", "img": "assets/tafl/2122_q1j.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q1g", "title": "Explain Two Stack PDA.", "marks": 2, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q1(g)", "topic": "2-Stack PDA", "img": "assets/tafl/1819_q1g.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q7b", "title": "Write short note on: Recursive & RE Language, PCP and Modified PCP problem.", "marks": 7, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q7(b)", "topic": "PCP & Modified PCP (+ Rec/RE)", "img": "assets/tafl/1819_q7b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q6a", "title": "Differentiate DPDA and NPDA with example. Also discuss two stack PDA with example.", "marks": 7, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q6(a)", "topic": "2-Stack PDA (+ DPDA/NPDA)", "img": "assets/tafl/1718_q6a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q7a", "title": "Short notes: Halting problem of TM, Recursive Language, Variants of Turing Machine.", "marks": 7, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q7(a)", "topic": "Halting Problem (+ Rec & TM Variants)", "img": "assets/tafl/1718_q7a.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1718_q7b", "title": "Define PCP and Modified PCP with applications. Find three PCP solutions for x, y lists.", "marks": 7, "paper": "Paper 7 (2017-18) \u2022 RCS403 \u2022 Paper ID: 110433", "qNum": "Q7(b)", "topic": "PCP & Modified PCP", "img": "assets/tafl/1718_q7b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q2h", "title": "Prove that the halting problem is undecidable.", "marks": 10, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q2(h)", "topic": "Halting Problem (Undecidability)", "img": "assets/tafl/1617_q2h.webp", "ansEn": null, "ansHi": null}], "bonus": [{"id": "tafl_2526_q1g", "title": "What is a Linear Bounded Automaton (LBA)? (Not listed in Units 4/5 of PSIT BCS402 handout; Chomsky Type-1 automaton)", "marks": 2, "paper": "Paper 1 (2025-26) \u2022 BCS402 \u2022 Paper ID: 261462", "qNum": "Q1(g)", "topic": "Out of Syllabus (LBA / CO5 Legacy)", "img": "assets/tafl/2526_q1g.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q1j", "title": "Explain Linear bounded Automata. (Not explicitly listed in PSIT TAFL syllabus sheet)", "marks": 2, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q1(j)", "topic": "Out of Syllabus (LBA)", "img": "assets/tafl/2223_q1j.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2223_q1g", "title": "Explain pumping lemma for context free language. (Syllabus only specifies Pumping Lemma for Regular Languages)", "marks": 2, "paper": "Paper 4 (2022-23) \u2022 KCS-402 \u2022 Paper ID: 238248", "qNum": "Q1(g)", "topic": "Out of Syllabus (Pumping Lemma CFL)", "img": "assets/tafl/2223_q1g.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q5b", "title": "Prove L = {a^n b^n c^n} is not Context Free. (Pumping Lemma for CFL omitted from Unit 3)", "marks": 7, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q5(b)", "topic": "Out of Syllabus (Non-CFL Proof)", "img": "assets/tafl/1819_q5b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1617_q2e_i", "title": "Find out whether L = {x^n y^n z^n | n>=1} is context free or not. (Pumping Lemma for CFL omitted from Unit 3)", "marks": 10, "paper": "Paper 8 (2016-17) \u2022 NCS402 (100 Marks)", "qNum": "Q2(e)(i)", "topic": "Out of Syllabus (Non-CFL Proof)", "img": "assets/tafl/1617_q2e_i.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_2122_q4b", "title": "Explain in detail about the Myhill-Nerode theorem using suitable example. (Legacy KCS402 topic not listed in BCS402 syllabus)", "marks": 10, "paper": "Paper 5 (2021-22) \u2022 KCS402 \u2022 Paper ID: 421621", "qNum": "Q4(b)", "topic": "Out of Syllabus (Myhill-Nerode)", "img": "assets/tafl/2122_q4b.webp", "ansEn": null, "ansHi": null}, {"id": "tafl_1819_q3b", "title": "Explain Myhill-Nerode Theorem using suitable example. (Legacy RCS403 topic not listed in BCS402 syllabus)", "marks": 7, "paper": "Paper 6 (2018-19) \u2022 RCS403 \u2022 Paper ID: 110257", "qNum": "Q3(b)", "topic": "Out of Syllabus (Myhill-Nerode)", "img": "assets/tafl/1819_q3b.webp", "ansEn": null, "ansHi": null}]}
+      },
       cyber: {
         id: "cyber",
         name: "Cyber Security",
@@ -2392,7 +2741,7 @@
           bonus: { title: "⚠️ Out of Syllabus / Borderline Questions", hours: "PYQ", desc: "Cross-cutting questions from PYQs covering general fundamentals and global cyber enforcement challenges." }
         },
         downloads: [
-          { url: "Cyber_Security_PYQ_Unitwise_Questions.pdf", title: "Complete PYQ Question Bank (Unit 1-5)", desc: "5 Years Analysis • Unit-wise 2M & 7M Questions", icon: "📚", color: "#38bdf8" },
+          { url: "Cyber_Security_PYQ_Unitwise_Questions.pdf", title: "All Units 1–5 Question Bank", desc: "66 PYQs strictly ordered by syllabus • 985 KB", icon: "📚", color: "#38bdf8" },
           { url: "Cyber_Security_Unit1_Solved_Answers.pdf", title: "Unit 1 Solved Model Answers", desc: "100% Comprehensive AKTU Solutions • Verified Notes", icon: "⚡", color: "var(--gold)" },
           { url: "Cyber_Security_Unit2_Solved_Answers.pdf", title: "Unit 2 Solved Model Answers", desc: "Mobile Crimes & Attacks • Verified Notes", icon: "📱", color: "#38bdf8" },
           { url: "Cyber_Security_Unit3_Solved_Answers.pdf", title: "Unit 3 Solved Model Answers", desc: "Tools & Methods in Cybercrime • Verified Notes", icon: "🛠️", color: "#a855f7" },
@@ -2468,9 +2817,6 @@
       }
     };
 
-    let currentSubject = localStorage.getItem('myth_current_subj') || 'cyber';
-    let currentView = 'unit1';
-
     let currentFilter = 'all';
     let learnedSet = new Set(JSON.parse(localStorage.getItem('myth_learnt_qs') || '[]'));
 
@@ -2496,84 +2842,115 @@
       });
     }
 
-    const unitMeta = {
-      unit1: { title: "Unit 1: Introduction to Cyber Security", desc: "Official 10 Lecture Hours topic: Definitions, Netizen Survival Mantra, Attack Planning, Malware & Trojans, Social Engineering, Phishing." },
-      unit2: { title: "Unit 2: Cyber Crime for Mobile Devices", desc: "Official 6 Lecture Hours topic: Proliferation, Trends in Mobility, Registry Settings, and Corporate Security Policies." },
-      unit3: { title: "Unit 3: Tools and Methods Used in Cybercrime", desc: "Official 8 Lecture Hours topic: Anonymizers, Proxy Servers, Steganography, DoS/DDoS, SQLi, and Buffer Overflow." },
-      unit4: { title: "Unit 4: Computer Forensics", desc: "Official 8 Lecture Hours topic: Forensics Life Cycle, Chain of Custody, Digital Evidence, Network Forensics, and Social Media Threats." },
-      unit5: { title: "Unit 5: Security Policies and Cyber Laws", desc: "Official 8 Lecture Hours topic: Information Security Policies, Indian Cyber Law, DPDP Act 2023, and Intellectual Property Rights." },
-      bonus: { title: "⚠️ Out of Syllabus / Borderline Questions", desc: "Cross-cutting questions from PYQs covering general fundamentals and global cyber enforcement challenges." }
-    };
+    let currentSubject = null;
+    let currentView = 'unit1';
 
-    function switchSubject(subjKey) {
+    // Handle First Page Subject Landing vs Workspace View
+    function goHome(pushUrl = true) {
+      currentSubject = null;
+      document.getElementById('landingView').classList.add('active');
+      document.getElementById('workspaceView').classList.remove('active');
+
+      // Update Header for First Page
+      document.getElementById('headerBrandIcon').innerText = '🎓';
+      document.getElementById('headerBrandSubtitle').innerText = 'AKTU CSE Multi-Subject Portal • TAFL, Cyber Security, OS & Java';
+      document.getElementById('backSubjectsBtn').style.display = 'none';
+      document.getElementById('headerMasteryPill').style.display = 'none';
+      document.getElementById('headerDlShortcut').style.display = 'none';
+
+      if (pushUrl && window.location.hash) {
+        history.pushState({ view: 'home' }, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectSubject(subjKey, pushUrl = true) {
       if (!subjectsData[subjKey]) return;
       currentSubject = subjKey;
-      localStorage.setItem('myth_current_subj', subjKey);
 
-      // Update subject buttons in switcher
-      document.querySelectorAll('.subject-btn').forEach(b => {
-        b.classList.toggle('active', b.getAttribute('data-subj') === subjKey);
-      });
+      // Switch to Workspace View and hide Landing View
+      document.getElementById('landingView').classList.remove('active');
+      document.getElementById('workspaceView').classList.add('active');
+
+      // Show Workspace Header Controls
+      document.getElementById('backSubjectsBtn').style.display = 'inline-flex';
+      document.getElementById('headerMasteryPill').style.display = 'flex';
+      document.getElementById('headerDlShortcut').style.display = 'inline-flex';
+
+      if (pushUrl && window.location.hash !== '#' + subjKey) {
+        history.pushState({ subject: subjKey }, '', '#' + subjKey);
+      }
 
       const subj = subjectsData[subjKey];
 
-      // Update Header branding
+      // Header Branding
       const brandIcon = document.getElementById('headerBrandIcon');
       const brandSub = document.getElementById('headerBrandSubtitle');
-      if (brandIcon) {
-        brandIcon.innerText = subj.id === 'cyber' ? '🛡️' : (subj.id === 'os' ? '💻' : '☕');
-      }
-      if (brandSub) {
-        brandSub.innerText = `${subj.name} (${subj.code}) • ${subj.hours} Syllabus & PYQ Mastery`;
-      }
+      const icons = { cyber: '🛡️', tafl: '⚙️', os: '💻', java: '☕' };
+      if (brandIcon) brandIcon.innerText = icons[subj.id] || '📘';
+      if (brandSub) brandSub.innerText = `${subj.name} (${subj.code}) • ${subj.hours} Syllabus & PYQs`;
 
-      // Update Nav Tabs for this subject
+      // Update Nav Tabs, Search Placeholder, Filters, Quick Actions, Syllabus & Downloads
       updateNavTabs(subj);
-
-      // Render Syllabus View
       renderSyllabusView(subj);
-
-      // Render Downloads Vault
       renderDownloadsVault(subj);
+
+      const searchEl = document.getElementById('searchBar');
+      if (searchEl) {
+        searchEl.value = '';
+        searchEl.placeholder = subj.id === 'tafl'
+          ? 'Search TAFL keywords, Paper ID (e.g. 261462, Arden, Moore, Pumping, PCP)...'
+          : (subj.id === 'os'
+            ? 'Search OS keywords (e.g. Banker, TLB, Semaphore, RAID, C-LOOK)...'
+            : (subj.id === 'java'
+              ? 'Search Java keywords (e.g. JVM, Runnable, HashMap, Stream, Spring)...'
+              : 'Search keywords (e.g. Botnet, Ransomware, DPDP)...'));
+      }
+
+      const longBtn = document.getElementById('filterLongBtn');
+      if (longBtn) {
+        longBtn.innerText = subj.id === 'tafl' ? '7 / 10 / 15 Marks' : (subj.id === 'os' ? '7 / 10 Marks' : '7 Marks');
+      }
+
+      const expBtn = document.getElementById('btnExpandAll');
+      const colBtn = document.getElementById('btnCollapseAll');
+      if (expBtn && colBtn) {
+        const showDrawers = !subj.isVisualBank;
+        expBtn.style.display = showDrawers ? 'inline-block' : 'none';
+        colBtn.style.display = showDrawers ? 'inline-block' : 'none';
+      }
+
+      // Reset active filter pill to All Questions
+      currentFilter = 'all';
+      document.querySelectorAll('.filter-pill').forEach((p, idx) => p.classList.toggle('active', idx === 0));
 
       // Switch to Unit 1
       const defaultTab = document.querySelectorAll('.nav-tab')[1];
       switchView('unit1', defaultTab);
-
-      showToast(`Switched to ${subj.name}`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function updateNavTabs(subj) {
       const tabs = document.querySelectorAll('.nav-tab');
       if (tabs.length < 7) return;
 
-      // Tab 0: Syllabus
+      const labels = {
+        cyber: ['Introduction', 'Mobile Security', 'Tools & Methods', 'Forensics', 'Policies & Laws', '⚠️ Out of Syllabus'],
+        tafl:  ['FA & Chomsky', 'RE & Pumping', 'CFG & PDA', 'TM & Decidability', 'Halting, 2PDA & PCP', '⚠️ Out of Syllabus'],
+        os:    ['OS Intro', 'Process & Deadlock', 'Concurrency', 'Memory & Virtual', 'I/O & Disk', '⚠️ Out of Syllabus'],
+        java:  ['UML Diagrams', 'Core Java & OOP', 'Exceptions & Threads', 'Collections', 'Modern Features', '⚠️ Spring / Out of Syl']
+      }[subj.id] || ['Unit 1', 'Unit 2', 'Unit 3', 'Unit 4', 'Unit 5', '⚠️ Out of Syllabus'];
+
       tabs[0].querySelector('span').innerText = '📑 Official Syllabus';
       tabs[0].querySelector('.tab-badge').innerText = subj.hours;
 
-      // Tab 1: Unit 1
-      tabs[1].querySelector('span').innerText = 'Unit 1: ' + (subj.id === 'cyber' ? 'Introduction' : (subj.id === 'os' ? 'OS Intro' : 'UML Diagrams'));
-      tabs[1].querySelector('.tab-badge').innerText = subj.questions.unit1.length + ' Qs';
+      ['unit1', 'unit2', 'unit3', 'unit4', 'unit5'].forEach((ukey, i) => {
+        tabs[i + 1].querySelector('span').innerText = `Unit ${i + 1}: ${labels[i]}`;
+        tabs[i + 1].querySelector('.tab-badge').innerText = (subj.questions[ukey] || []).length + ' Qs';
+      });
 
-      // Tab 2: Unit 2
-      tabs[2].querySelector('span').innerText = 'Unit 2: ' + (subj.id === 'cyber' ? 'Mobile Security' : (subj.id === 'os' ? 'Process & Deadlock' : 'Core Java & OOP'));
-      tabs[2].querySelector('.tab-badge').innerText = subj.questions.unit2.length + ' Qs';
-
-      // Tab 3: Unit 3
-      tabs[3].querySelector('span').innerText = 'Unit 3: ' + (subj.id === 'cyber' ? 'Tools & Methods' : (subj.id === 'os' ? 'Concurrency' : 'Exceptions & Threads'));
-      tabs[3].querySelector('.tab-badge').innerText = subj.questions.unit3.length + ' Qs';
-
-      // Tab 4: Unit 4
-      tabs[4].querySelector('span').innerText = 'Unit 4: ' + (subj.id === 'cyber' ? 'Forensics' : (subj.id === 'os' ? 'Memory & Virtual' : 'Collections'));
-      tabs[4].querySelector('.tab-badge').innerText = subj.questions.unit4.length + ' Qs';
-
-      // Tab 5: Unit 5
-      tabs[5].querySelector('span').innerText = 'Unit 5: ' + (subj.id === 'cyber' ? 'Policies & Laws' : (subj.id === 'os' ? 'I/O & Disk' : 'Modern Features'));
-      tabs[5].querySelector('.tab-badge').innerText = subj.questions.unit5.length + ' Qs';
-
-      // Tab 6: Bonus
-      tabs[6].querySelector('span').innerText = subj.id === 'java' ? '⚠️ Spring / Out of Syl' : '⚠️ Out of Syllabus';
-      tabs[6].querySelector('.tab-badge').innerText = subj.questions.bonus.length + ' Qs';
+      tabs[6].querySelector('span').innerText = labels[5];
+      tabs[6].querySelector('.tab-badge').innerText = (subj.questions.bonus || []).length + ' Qs';
     }
 
     function renderSyllabusView(subj) {
@@ -2633,16 +3010,24 @@
     }
 
     function renderDownloadsVault(subj) {
-      const container = document.getElementById('downloadsSection');
-      if (!container) return;
+      const grid = document.getElementById('downloadsHubGrid');
+      const badge = document.getElementById('downloadsCountBadge');
+      if (!grid) return;
 
-      container.innerHTML = subj.downloads.map(d => `
+      const activeCount = subj.downloads.filter(d => !d.disabled).length;
+      if (badge) {
+        badge.innerText = activeCount === 1
+          ? '1 Verified PDF Ready • Print-Ready A4'
+          : `${activeCount} Verified PDFs Ready • Print-Ready A4`;
+      }
+
+      grid.innerHTML = subj.downloads.map(d => `
         <div class="dl-card" style="border-left: 3px solid ${d.color};">
           <div class="dl-info">
             <div class="dl-icon" style="background:rgba(255,255,255,0.06); color:${d.color};">${d.icon}</div>
             <div class="dl-text">
               <div class="dl-title">${d.title}</div>
-              <div class="dl-meta">${d.desc}</div>
+              <div class="dl-subtitle">${d.desc}</div>
             </div>
           </div>
           ${d.disabled ? `
@@ -2674,6 +3059,7 @@
         qView.style.display = 'block';
 
         const subj = subjectsData[currentSubject];
+        if (!subj) return;
         const meta = subj.units[viewKey] || { title: "Unit Questions", desc: "" };
         const qList = (subj.questions[viewKey] || []);
 
@@ -2684,7 +3070,8 @@
         filterQuestions();
       }
     }
-function jumpToUnit(unitKey) {
+
+    function jumpToUnit(unitKey) {
       const tab = Array.from(document.querySelectorAll('.nav-tab')).find(t => t.innerText.toLowerCase().includes(unitKey));
       switchView(unitKey, tab);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2698,7 +3085,7 @@ function jumpToUnit(unitKey) {
     }
 
     function filterQuestions() {
-      if (currentView === 'syllabus') return;
+      if (currentView === 'syllabus' || !currentSubject) return;
 
       const query = document.getElementById('searchBar').value.toLowerCase().trim();
       const listContainer = document.getElementById('questionList');
@@ -2710,12 +3097,12 @@ function jumpToUnit(unitKey) {
       const filtered = questions.filter(q => {
         const isLearnt = learnedSet.has(q.id);
         if (currentFilter === '2m' && q.marks !== 2) return false;
-        if (currentFilter === '7m' && (q.marks !== 7 && q.marks !== 10)) return false;
+        if (currentFilter === '7m' && q.marks < 7) return false;
         if (currentFilter === 'learnt' && !isLearnt) return false;
         if (currentFilter === 'pending' && isLearnt) return false;
 
         if (query) {
-          const fullText = (q.title + ' ' + (q.hindi || '') + ' ' + (q.topic || '') + ' ' + (q.paper || '')).toLowerCase();
+          const fullText = (q.title + ' ' + (q.hindi || '') + ' ' + (q.topic || '') + ' ' + (q.paper || '') + ' ' + (q.qNum || '')).toLowerCase();
           if (!fullText.includes(query)) return false;
         }
         return true;
@@ -2729,6 +3116,7 @@ function jumpToUnit(unitKey) {
             <div style="font-size:0.85rem;">Try adjusting your filter or search query.</div>
           </div>
         `;
+        updateMasteryStats();
         return;
       }
 
@@ -2738,61 +3126,104 @@ function jumpToUnit(unitKey) {
         card.className = `q-card ${isLearnt ? 'learnt' : ''}`;
         card.id = `card_${q.id}`;
 
-        let answerHTML = '';
         const en = q.ansEn || q.ans;
         const hi = q.ansHi || q.hinglish;
-        if (en) {
-          answerHTML = `
-            <div class="ans-heading">📝 Exam Solution (Easy English)</div>
-            <div class="ans-body">${en}</div>
-            <div class="hinglish-box">
-              <div class="hinglish-tag">💡 Saral Bhasha Me Samjhein (Real-World Hinglish)</div>
-              <div class="hinglish-content">${hi}</div>
+        const marksClass = q.marks === 2 ? 'badge-2m' : (q.marks >= 10 ? 'badge-10m' : 'badge-7m');
+
+        if (q.img) {
+          // Visual Original-Paper Crop Card (TAFL) — Question shown directly as authentic paper screenshot!
+          const cap = escapeQuotes(`${q.paper} • ${q.qNum} (${q.marks}M) — ${q.topic}`);
+          card.innerHTML = `
+            <div class="q-head" style="cursor:default;">
+              <div class="q-meta-row">
+                <div class="q-badges">
+                  <span class="badge ${marksClass}">${q.marks} Marks</span>
+                  <span class="badge badge-paper">${q.paper} • ${q.qNum}</span>
+                  <span class="badge badge-topic">${q.topic}</span>
+                </div>
+                <div class="status-text" style="color:${isLearnt ? 'var(--success)' : 'var(--text-tertiary)'};">
+                  ${isLearnt ? '✓ MASTERED' : 'PENDING'}
+                </div>
+              </div>
+
+              <div class="q-crop-frame" onclick="openImageLightbox('${q.img}', '${cap}')">
+                <img src="${q.img}" alt="${escapeQuotes(q.title)}" loading="lazy" />
+                <div class="q-crop-hint">
+                  <span>📄 Original University Question Crop</span>
+                  <span>🔍 Tap image to zoom</span>
+                </div>
+              </div>
+
+              <div class="q-footer-bar" onclick="event.stopPropagation()">
+                <button class="btn-toggle-answer" onclick="openImageLightbox('${q.img}', '${cap}')">
+                  <span>🔍</span> Zoom Full Crop
+                </button>
+
+                <div class="q-footer-right">
+                  <button class="btn-copy-q" onclick="copyQuestionText('${q.id}', '${escapeQuotes(q.title)}')">📋 Copy Keywords</button>
+                  <button class="btn-mark-learnt ${isLearnt ? 'active' : ''}" id="btn_learn_${q.id}" onclick="toggleLearn('${q.id}')">
+                    ${isLearnt ? '✓ Learnt' : '○ Mark as Learnt'}
+                  </button>
+                </div>
+              </div>
             </div>
           `;
         } else {
-          answerHTML = `
-            <div class="q-pending-box">
-              <div class="q-pending-tag">📝 Questions Bank Reference</div>
-              <div>Mapped to <strong>${q.topic}</strong> from <strong>${q.paper}</strong> (${q.qNum}). Solutions are being prepared per official AKTU syllabus.</div>
+          // Text-based Question Card (Cyber Security w/ Full Solutions, OS & Java w/ Syllabus Mapping)
+          let answerHTML = '';
+          if (en) {
+            answerHTML = `
+              <div class="ans-heading">📝 Exam Solution (Easy English)</div>
+              <div class="ans-body">${en}</div>
+              <div class="hinglish-box">
+                <div class="hinglish-tag">💡 Saral Bhasha Me Samjhein (Real-World Hinglish)</div>
+                <div class="hinglish-content">${hi}</div>
+              </div>
+            `;
+          } else {
+            answerHTML = `
+              <div class="q-pending-box">
+                <div class="q-pending-tag">📝 Questions Bank Reference</div>
+                <div>Mapped to <strong>${q.topic}</strong> from <strong>${q.paper}</strong> (${q.qNum}). Solutions are being prepared per official AKTU syllabus.</div>
+              </div>
+            `;
+          }
+
+          card.innerHTML = `
+            <div class="q-head" onclick="toggleAnswer('${q.id}')">
+              <div class="q-meta-row">
+                <div class="q-badges">
+                  <span class="badge ${marksClass}">${q.marks} Marks</span>
+                  <span class="badge badge-paper">${q.paper} • ${q.qNum}</span>
+                  <span class="badge badge-topic">${q.topic}</span>
+                </div>
+                <div class="status-text" style="color:${isLearnt ? 'var(--success)' : 'var(--text-tertiary)'};">
+                  ${isLearnt ? '✓ MASTERED' : 'PENDING'}
+                </div>
+              </div>
+
+              <div class="q-title-en">${q.title}</div>
+              ${q.hindi ? `<div class="q-title-hi">${q.hindi}</div>` : ''}
+
+              <div class="q-footer-bar" onclick="event.stopPropagation()">
+                <button class="btn-toggle-answer" id="btn_toggle_${q.id}" onclick="toggleAnswer('${q.id}')">
+                  <span id="icon_toggle_${q.id}">${en ? '▼' : 'ℹ️'}</span> ${en ? 'Show Answer' : 'Syllabus Mapping'}
+                </button>
+
+                <div class="q-footer-right">
+                  <button class="btn-copy-q" onclick="copyQuestionText('${q.id}', '${escapeQuotes(q.title)}')">📋 Copy</button>
+                  <button class="btn-mark-learnt ${isLearnt ? 'active' : ''}" id="btn_learn_${q.id}" onclick="toggleLearn('${q.id}')">
+                    ${isLearnt ? '✓ Learnt' : '○ Mark as Learnt'}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="answer-drawer" id="ans_${q.id}">
+              ${answerHTML}
             </div>
           `;
         }
-
-        card.innerHTML = `
-          <div class="q-head" onclick="toggleAnswer('${q.id}')">
-            <div class="q-meta-row">
-              <div class="q-badges">
-                <span class="badge ${q.marks === 2 ? 'badge-2m' : (q.marks === 10 ? 'badge-10m' : 'badge-7m')}">${q.marks} Marks</span>
-                <span class="badge badge-paper">${q.paper} • ${q.qNum}</span>
-                <span class="badge badge-topic">${q.topic}</span>
-              </div>
-              <div class="status-text" style="color:${isLearnt ? 'var(--success)' : 'var(--text-tertiary)'};">
-                ${isLearnt ? '✓ MASTERED' : 'PENDING'}
-              </div>
-            </div>
-
-            <div class="q-title-en">${q.title}</div>
-            ${q.hindi ? `<div class="q-title-hi">${q.hindi}</div>` : ''}
-
-            <div class="q-footer-bar" onclick="event.stopPropagation()">
-              <button class="btn-toggle-answer" id="btn_toggle_${q.id}" onclick="toggleAnswer('${q.id}')">
-                <span id="icon_toggle_${q.id}">${en ? '▼' : 'ℹ️'}</span> ${en ? 'Show Answer' : 'Syllabus Mapping'}
-              </button>
-
-              <div class="q-footer-right">
-                <button class="btn-copy-q" onclick="copyQuestionText('${q.id}', '${escapeQuotes(q.title)}')">📋 Copy</button>
-                <button class="btn-mark-learnt ${isLearnt ? 'active' : ''}" id="btn_learn_${q.id}" onclick="toggleLearn('${q.id}')">
-                  ${isLearnt ? '✓ Learnt' : '○ Mark as Learnt'}
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="answer-drawer" id="ans_${q.id}">
-            ${answerHTML}
-          </div>
-        `;
         listContainer.appendChild(card);
       });
 
@@ -2800,7 +3231,32 @@ function jumpToUnit(unitKey) {
     }
 
     function escapeQuotes(str) {
-      return str.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+      return (str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    function openImageLightbox(src, caption) {
+      const ov = document.getElementById('imgLightboxOverlay');
+      document.getElementById('imgLightboxImg').src = src;
+      document.getElementById('imgLightboxCaption').innerText = caption;
+      ov.classList.add('active');
+    }
+
+    function closeImageLightbox() {
+      const ov = document.getElementById('imgLightboxOverlay');
+      if (ov) ov.classList.remove('active');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeImageLightbox();
+    });
+
+    function scrollToDownloads(e) {
+      if (e) e.preventDefault();
+      if (currentView === 'syllabus') {
+        switchView('unit1', document.querySelectorAll('.nav-tab')[1]);
+      }
+      const el = document.getElementById('downloadsSection');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function copyQuestionText(qid, text) {
@@ -3081,10 +3537,26 @@ function jumpToUnit(unitKey) {
     }
 
     initTheme();
-    // Initialize Subject
-    const initialSubj = subjectsData[currentSubject] ? currentSubject : 'cyber';
-    switchSubject(initialSubj);
-    updateMasteryStats();
+
+    function handleHashRoute() {
+      const hashSubj = (window.location.hash || '').replace('#', '').toLowerCase();
+      if (subjectsData[hashSubj]) {
+        selectSubject(hashSubj, false);
+      } else {
+        goHome(false);
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      const topBtn = document.querySelector('.btn-top');
+      if (topBtn) topBtn.classList.toggle('visible', window.scrollY > 180);
+    }, { passive: true });
+
+    window.addEventListener('popstate', handleHashRoute);
+    window.addEventListener('hashchange', handleHashRoute);
+
+    // Always land on First Page Subject Picker unless a specific subject hash (e.g. #tafl) is opened
+    handleHashRoute();
   </script>
 
 </body>
